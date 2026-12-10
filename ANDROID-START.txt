@@ -1,0 +1,9 @@
+TCG Master RC3 – Android (PWA)
+
+1. Backup der bisherigen Sammlung exportieren.
+2. ZIP entpacken und alle Dateien auf einem HTTPS-Webhost veröffentlichen, z.B. Netlify Drop (https://app.netlify.com/drop). Dafür kann ein Konto nötig sein. Keine Sammlungs-Backups hochladen.
+3. Die erhaltene HTTPS-Adresse auf Android in Chrome öffnen.
+4. Chrome-Menü (drei Punkte) > Zum Startbildschirm hinzufügen > Installieren (Bezeichnung kann abweichen).
+5. App über das Symbol starten und Backup importieren.
+
+Keine APK. Keine automatische Cloud-Synchronisation. Daten bleiben im Browserprofil der Website. Offline-Grundfunktionen nach erfolgreichem Erstaufruf; Scanner und Online-Daten brauchen Internet. Android-Installation und Live-Schnittstellen nicht praktisch getestet.

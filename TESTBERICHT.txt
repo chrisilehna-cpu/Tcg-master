@@ -1,0 +1,1 @@
+RC3: Menü-CSS direkt in HTML, neun farbige Kacheln, drei Spalten, neue Cache-Version. JavaScript-Syntax geprüft. Browser-Screenshot nicht erfolgreich; Gerätetest offen.
