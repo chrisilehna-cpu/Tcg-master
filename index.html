@@ -32,9 +32,9 @@ label{display:block;color:#b9c5d7;font-size:13px;margin:0 0 6px}.field{margin-bo
  <div class="brand"><div class="logo">T</div><div><h1>TCG MASTER</h1><small>Deine Karten. Deine Decks. Deine Sammlung.</small></div></div>
  <div class="top-actions"><select id="profileSelect" class="profile-select" aria-label="Sammlungsprofil"></select><button class="small" id="profileManage">Profile</button></div>
 </header>
-<div class="menu-heading"><strong>Hauptmenü</strong><span>RC5 · HD-Scanner</span></div><nav class="nav" id="nav" aria-label="Hauptmenü"><button type="button" data-page="dashboard" style="--tile:#79e4d3" class="active" aria-current="page"><span class="tile-icon" aria-hidden="true">⌂</span><span class="tile-title">Übersicht</span><span class="tile-desc">Dein Startpunkt</span></button><button type="button" data-page="collection" style="--tile:#91caff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">▤</span><span class="tile-title">Sammlung</span><span class="tile-desc">Karten & Scanner</span></button><button type="button" data-page="market" style="--tile:#ffd180" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">★</span><span class="tile-title">Premium-Binder</span><span class="tile-desc">Deine Top-Karten</span></button><button type="button" data-page="decks" style="--tile:#b8a5ff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">▣</span><span class="tile-title">Deck-Builder</span><span class="tile-desc">Decks erstellen</span></button><button type="button" data-page="simulator" style="--tile:#79e4d3" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">◉</span><span class="tile-title">Simulation</span><span class="tile-desc">Starthände testen</span></button><button type="button" data-page="smart" style="--tile:#ff9fb8" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">♡</span><span class="tile-title">Wünsche & Markt</span><span class="tile-desc">Preise & Radar</span></button><button type="button" data-page="tournament" style="--tile:#ffd180" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">♜</span><span class="tile-title">Turnier & Training</span><span class="tile-desc">Matches & Training</span></button><button type="button" data-page="advanced" style="--tile:#b8a5ff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">⚗</span><span class="tile-title">Decklabor</span><span class="tile-desc">Decks optimieren</span></button><button type="button" data-page="backup" style="--tile:#91caff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">⚙</span><span class="tile-title">Daten & Backup</span><span class="tile-desc">Sichern & importieren</span></button></nav>
+<div class="menu-heading"><strong>Hauptmenü</strong><span>RC6 · Präzisionsscanner</span></div><nav class="nav" id="nav" aria-label="Hauptmenü"><button type="button" data-page="dashboard" style="--tile:#79e4d3" class="active" aria-current="page"><span class="tile-icon" aria-hidden="true">⌂</span><span class="tile-title">Übersicht</span><span class="tile-desc">Dein Startpunkt</span></button><button type="button" data-page="collection" style="--tile:#91caff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">▤</span><span class="tile-title">Sammlung</span><span class="tile-desc">Karten & Scanner</span></button><button type="button" data-page="market" style="--tile:#ffd180" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">★</span><span class="tile-title">Premium-Binder</span><span class="tile-desc">Deine Top-Karten</span></button><button type="button" data-page="decks" style="--tile:#b8a5ff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">▣</span><span class="tile-title">Deck-Builder</span><span class="tile-desc">Decks erstellen</span></button><button type="button" data-page="simulator" style="--tile:#79e4d3" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">◉</span><span class="tile-title">Simulation</span><span class="tile-desc">Starthände testen</span></button><button type="button" data-page="smart" style="--tile:#ff9fb8" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">♡</span><span class="tile-title">Wünsche & Markt</span><span class="tile-desc">Preise & Radar</span></button><button type="button" data-page="tournament" style="--tile:#ffd180" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">♜</span><span class="tile-title">Turnier & Training</span><span class="tile-desc">Matches & Training</span></button><button type="button" data-page="advanced" style="--tile:#b8a5ff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">⚗</span><span class="tile-title">Decklabor</span><span class="tile-desc">Decks optimieren</span></button><button type="button" data-page="backup" style="--tile:#91caff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">⚙</span><span class="tile-title">Daten & Backup</span><span class="tile-desc">Sichern & importieren</span></button></nav>
 <main id="content"></main>
-<div class="footer">TCG Master Professional RC5 · Lokale Testversion · Deine Daten bleiben zunächst auf diesem Gerät.</div>
+<div class="footer">TCG Master Professional RC6 · Lokale Testversion · Deine Daten bleiben zunächst auf diesem Gerät.</div>
 </div>
 <div class="modal" id="modal"><div class="modal-box"><div class="modal-head"><h3 id="modalTitle"></h3><button id="modalClose">✕</button></div><div id="modalBody"></div></div></div>
 <input type="file" id="importFile" accept="application/json" hidden>
@@ -144,24 +144,34 @@ const SCAN_YGO='https://db.ygoprodeck.com/api/v7/';
 const SCAN_PK='https://api.tcgdex.net/v2/';
 const scanCache=new Map();
 let scanSession=null,scanWorker=null,scanScript=null,scanInit=null,scanOCRBusy=false;
-const scnorm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const scnorm=s=>String(s||'').toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const scnum=s=>String(s||'').toUpperCase().replace(/^0+(?=\d)/,'');
 const scset=s=>String(s||'').toUpperCase().replace(/\s/g,'').replace(/-(?:EN|DE|FR|IT|PT|SP|ES|JP|KR)(?=\d)/,'-');
 function scanParse(text,title=''){
- const all=String(text||'').replace(/[–—−]/g,'-');
- const codes=[...new Set((all.toUpperCase().match(/\b[A-Z][A-Z0-9]{1,7}\s*[-‐]\s*[A-Z]{0,2}\s*[0-9OIL]{3,4}\b/g)||[]).map(x=>x.replace(/\s/g,'').replace(/‐/g,'-').replace(/([A-Z]{0,2})([0-9OIL]{3,4})$/,(_,a,b)=>a+b.replace(/O/g,'0').replace(/[IL]/g,'1'))))];
- const fractions=[...all.matchAll(/\b([A-Z]{0,3}[0-9OIL]{1,4})\s*[/|]\s*([0-9OIL]{1,4})\b/gi)].map(m=>[m[0],m[1].toUpperCase().replace(/O(?=\d)|(?<=\d)O/g,'0'),m[2].toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1')]);
- const clean=x=>x.trim().replace(/^[|:;~_•\s]+|[|:;~_•\s]+$/g,'').replace(/^\s*(?:BASIS|BASIC|PHASE\s*\d|STAGE\s*\d)\b\s*/i,'').replace(/\s*(?:\d{2,3}\s*(?:HP|KP)|(?:HP|KP)\s*\d{2,3})\b.*$/i,'').trim();
- const first=String(title||'').split('\n').concat(all.split('\n').slice(0,7)).map(clean);
- const names=[...new Set(first.filter(x=>/[A-Za-zÄÖÜäöü]{2}/.test(x)&&x.length>=3&&x.length<=70&&!/^(?:KP|HP|ATK|DEF|TRAINER|TRAINERKARTE|ENERGIE|ENERGY|BASIS|BASIC|PHASE\s*\d|STAGE\s*\d|ZAUBERKARTE|FALLENKARTE|SPELL CARD|TRAP CARD|1\.\s*Auflage)$/i.test(x)&&!codes.some(c=>scnorm(c)===scnorm(x))&&!/^\d/.test(x)))].slice(0,4);
+ const all=String(text||'').replace(/[–—−‐‑]/g,'-');
+ const digits=x=>x.replace(/O/gi,'0').replace(/[IL|]/gi,'1');
+ const codes=[];
+ const addCode=(prefix,lang,num)=>{const suffix=digits(num);if(!/\d/.test(num)||! /^\d{2,4}$/.test(suffix))return;const c=prefix.toUpperCase()+'-'+(lang||'').toUpperCase()+suffix;if(!codes.includes(c))codes.push(c)};
+ for(const m of all.toUpperCase().matchAll(/\b([A-Z][A-Z0-9]{1,7})\s*-\s*(DE|EN|FR|IT|PT|SP|ES|JP|KR|[A-Z]{1,2})?\s*([0-9OIL]{2,4})\b/g))addCode(m[1],m[2],m[3]);
+ for(const m of all.toUpperCase().matchAll(/\b([A-Z][A-Z0-9]{1,7})\s+(DE|EN)\s*([0-9OIL]{2,4})\b/g))addCode(m[1],m[2],m[3]);
+ for(const m of all.toUpperCase().matchAll(/\b([A-Z][A-Z0-9]{1,5})(DE|EN)([0-9OIL]{3,4})\b/g))addCode(m[1],m[2],m[3]);
+ const passcodes=[...new Set((all.match(/\b\d{8}\b/g)||[]).filter(n=>n!=='00000000'))].slice(0,2);
+ const fractions=[...all.toUpperCase().matchAll(/\b([A-Z]{0,3}[0-9OIL]{1,4})\s*[/|]\s*([0-9OIL]{1,4})\b/g)].filter(m=>/\d/.test(m[1])&&/\d/.test(m[2])).map(m=>({number:m[1].replace(/[0-9OIL]+$/,digits),total:digits(m[2])})).filter(m=>+m.total>0&&+m.total<1000);
+ const clean=x=>x.trim().replace(/^[|:;~_•\s]+|[|:;~_•\s]+$/g,'').replace(/^\s*(?:BASIS|BASIC|PHASE\s*\d|STAGE\s*\d|TRAINER)\b\s*/i,'').replace(/\s*(?:\d{2,3}\s*(?:HP|KP)|(?:HP|KP)\s*\d{2,3})\b.*$/i,'').replace(/\s+[|\d]+$/,'').trim();
+ const valid=x=>/[A-Za-zÄÖÜäöü]{2}/.test(x)&&x.length>=3&&x.length<=70&&!/^(?:KP|HP|ATK|DEF|TRAINER|TRAINERKARTE|ENERGIE|ENERGY|BASIS|BASIC|PHASE\s*\d|STAGE\s*\d|ZAUBERKARTE|FALLENKARTE|SPELL CARD|TRAP CARD|1\.\s*Auflage|KONAMI|NINTENDO|POKÉMON)$/i.test(x)&&!codes.some(c=>scnorm(c)===scnorm(x))&&!/^\d|©|www\.|copyright/i.test(x);
+ let titleNames=String(title||'').split('\n').map(clean).filter(valid);
+ if(titleNames.length>1&&titleNames[0].length+titleNames[1].length<55)titleNames.push(titleNames[0]+' '+titleNames[1]);
+ const names=[...new Set([...titleNames,...all.split('\n').slice(0,6).map(clean).filter(valid)])].slice(0,5);
  const pk=/\b(?:Pokémon|Pokemon|KP|HP|Schwäche|Weakness|Rückzug|Retreat)\b/i.test(all)||fractions.length>0;
- const yg=codes.length>0||/\b(?:ATK|DEF|Zauberkarte|Fallenkarte|SPELL CARD|TRAP CARD)\b/i.test(all);
+ const yg=codes.length>0||passcodes.length>0||/\b(?:ATK|DEF|Zauberkarte|Fallenkarte|SPELL CARD|TRAP CARD|KONAMI)\b/i.test(all);
  let language=codes.find(x=>/-(DE|EN|FR|IT|PT|SP|ES)\d/.test(x))?.match(/-(DE|EN|FR|IT|PT|SP|ES)\d/)?.[1];
- if(!language)language=/\b(?:du|dein|deine|diese|diesen|karte|gegner|schwäche|rückzug|angriff|fähigkeit)\b/i.test(all)?'DE':(/\b(?:your|opponent|this card|damage|weakness|retreat|attack)\b/i.test(all)?'EN':'');
- return {codes,names,number:fractions[0]?.[1]||'',total:fractions[0]?.[2]||'',game:codes.length?'Yu-Gi-Oh!':pk&&!yg?'Pokémon':yg&&!pk?'Yu-Gi-Oh!':'',lang:language==='DE'?'de':language==='EN'?'en':'',language:({DE:'Deutsch',EN:'Englisch',FR:'Französisch',IT:'Italienisch',PT:'Portugiesisch',SP:'Spanisch',ES:'Spanisch'})[language]||'',edition:/\b(?:1\.\s*Auflage|1st\s*Edition|Erste\s*Auflage)\b/i.test(all)?'1. Auflage':'',text:all};
+ if(!language)language=/\b(?:du|dein|deine|diese|diesen|karte|gegner|schwäche|rückzug|angriff|fähigkeit|kp)\b/i.test(all)?'DE':(/\b(?:your|opponent|this card|damage|weakness|retreat|attack|hp)\b/i.test(all)?'EN':'');
+ return {codes,passcodes,names,titleNames,number:fractions[0]?.number||'',total:fractions[0]?.total||'',fractions,game:yg&&!pk?'Yu-Gi-Oh!':pk&&!yg?'Pokémon':codes.length&&!fractions.length?'Yu-Gi-Oh!':'',lang:language==='DE'?'de':language==='EN'?'en':'',language:({DE:'Deutsch',EN:'Englisch',FR:'Französisch',IT:'Italienisch',PT:'Portugiesisch',SP:'Spanisch',ES:'Spanisch'})[language]||'',edition:/\b(?:1\.\s*Auflage|1st\s*Edition|Erste\s*Auflage)\b/i.test(all)?'1. Auflage':'',text:all};
 }
 function scanNameScore(a,b){a=scnorm(a);b=scnorm(b);if(!a||!b)return 0;if(a===b)return 1;if(Math.min(a.length,b.length)<3)return 0;let row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let next=[i];for(let j=1;j<=b.length;j++)next[j]=Math.min(next[j-1]+1,row[j]+1,row[j-1]+(a[i-1]===b[j-1]?0:1));row=next}return 1-row[b.length]/Math.max(a.length,b.length)}
-function scanTokens(names){return [...new Set(names.flatMap(n=>[n,...n.split(/\s+/).filter(w=>scnorm(w).length>=4).sort((a,b)=>b.length-a.length).slice(0,1)]))].slice(0,5)}
+function scanTokens(names){return [...new Set(names.flatMap(n=>{const words=n.split(/\s+/).filter(w=>scnorm(w).length>=4).sort((a,b)=>b.length-a.length);const w=words[0]||'';return [n,w,...(w.length>=6?[w.slice(0,-2),w.slice(2)]:[])]}).filter(Boolean))].slice(0,9)}
+function scanSimilarity(p,name){return Math.max(0,...p.names.map(n=>scanNameScore(n,name)))}
+function scanLangBonus(p,lang){return p.lang&&p.lang===lang?1:0}
 async function scanFetch(url){
  if(scanCache.has(url))return scanCache.get(url);
  const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),8000);
@@ -172,31 +182,31 @@ function scanLangOrder(p){return p.lang==='en'?['en','de']:['de','en']}
 async function scanYgo(p){
  const cards=new Map(),sets=new Map(),errors=[];
  const request=async(url)=>{try{return await scanFetch(url)}catch(e){errors.push(e.message);return null}};
- const add=(rows,lang)=>{for(const c of rows?.data||[]){const key=c.id;if(!cards.has(key)||lang===p.lang)cards.set(key,{...c,lang})}};
+ const add=(rows,lang)=>{for(const c of rows?.data||[]){const key=c.id,prior=cards.get(key);if(!prior||scanSimilarity(p,c.name)+scanLangBonus(p,lang)*.12>scanSimilarity(p,prior.name)+scanLangBonus(p,prior.lang)*.12)cards.set(key,{...c,lang})}};
  // Query each exact code variant, sharing cached requests and avoiding repeated requests for the same card id.
  const codeQueries=[...new Set(p.codes.slice(0,2).flatMap(code=>[code,scset(code).replace(/-(?=\d)/,'-EN'),scset(code)]))];
  const setLists=await Promise.all(codeQueries.map(q=>request(SCAN_YGO+'cardsetsinfo.php?setcode='+encodeURIComponent(q))));
  for(const raw of setLists){for(const set of (Array.isArray(raw)?raw:raw?.id?[raw]:[])){if(!p.codes.some(c=>scset(c)===scset(set.set_code)))continue;sets.set(String(set.id)+'/'+set.set_rarity,set)}}
- const ids=[...new Set([...sets.values()].map(x=>x.id).filter(Boolean))];
- await Promise.all(ids.slice(0,4).map(async id=>{for(const lang of scanLangOrder(p)){const info=await request(SCAN_YGO+'cardinfo.php?id='+encodeURIComponent(id)+(lang==='de'?'&language=de':''));add(info,lang);if(info?.data?.length)break}}));
- if(!cards.size){
+ const ids=[...new Set([...sets.values()].map(x=>x.id).filter(Boolean).concat(p.passcodes||[]))];
+ await Promise.all(ids.slice(0,4).map(async id=>{await Promise.all(scanLangOrder(p).map(async lang=>add(await request(SCAN_YGO+'cardinfo.php?id='+encodeURIComponent(id)+(lang==='de'?'&language=de':'')),lang)))}));
+ if(!cards.size||!([...(p.passcodes||[])].some(n=>cards.has(+n)||cards.has(n)))&&!([...cards.values()].some(c=>scanSimilarity(p,c.name)>=.7))&&p.names.length){
   const search=async terms=>{await Promise.all(terms.flatMap(name=>scanLangOrder(p).map(async lang=>{const info=await request(SCAN_YGO+'cardinfo.php?fname='+encodeURIComponent(name)+(lang==='de'?'&language=de':''));add(info,lang)})))};
   await search(p.names.slice(0,2));
-  if(![...cards.values()].some(c=>p.names.some(n=>scanNameScore(n,c.name)>=.8)))await search(scanTokens(p.names).filter(n=>!p.names.slice(0,2).includes(n)).slice(0,2));
+  if(![...cards.values()].some(c=>p.names.some(n=>scanNameScore(n,c.name)>=.8)))await search(scanTokens(p.names).filter(n=>!p.names.slice(0,2).includes(n)).slice(0,4));
  }
 
  let out=[];
  for(const c of cards.values()){
-  const similarity=Math.max(0,...p.names.map(n=>scanNameScore(n,c.name)));const namescore=similarity>=.95?5:similarity>=.75?3:similarity>=.5?1:0;
+  const similarity=Math.max(0,...p.names.map(n=>scanNameScore(n,c.name)));const namescore=similarity>=.95?7:similarity>=.75?4:similarity>=.55?2:0;const passMatch=(p.passcodes||[]).includes(String(c.id));
   let prints=[...(c.card_sets||[]),...[...sets.values()].filter(s=>String(s.id)===String(c.id))];
   const exact=prints.filter(s=>p.codes.some(code=>scset(code)===scset(s.set_code)));
   if(exact.length)prints=exact;
   else if(p.codes.length&&prints.length)prints=prints.slice(0,12);
   if(!prints.length)prints=[{}];
   const seen=new Set();
-  for(const s of prints){const key=s.set_code+'/'+s.set_rarity;if(seen.has(key))continue;seen.add(key);const code=p.codes.find(code=>scset(code)===scset(s.set_code));out.push({game:'Yu-Gi-Oh!',name:c.name,number:code||s.set_code||'',set:s.set_name||'',rarity:s.set_rarity||'',text:c.desc||'',type:c.type||'',details:[c.race,c.attribute,c.level!=null?'Stufe/Rang '+c.level:'',c.atk!=null?'ATK '+c.atk:'',c.def!=null?'DEF '+c.def:''].filter(Boolean).join(' · '),catalogId:String(c.id),language:p.language||(c.lang==='de'?'Deutsch':'Englisch'),textLanguage:c.lang==='de'?'Deutsch':'Englisch',score:(code?10:0)+namescore,exact:!!code,source:'YGOPRODeck',edition:p.edition,release:'',variants:[],image:c.card_images?.[0]?.image_url_small||'',})}
+  for(const s of prints){const key=s.set_code+'/'+s.set_rarity;if(seen.has(key))continue;seen.add(key);const code=p.codes.find(code=>scset(code)===scset(s.set_code));out.push({game:'Yu-Gi-Oh!',name:c.name,number:code||s.set_code||'',set:s.set_name||'',rarity:s.set_rarity||'',text:c.desc||'',type:c.type||'',details:[c.race,c.attribute,c.level!=null?'Stufe/Rang '+c.level:'',c.atk!=null?'ATK '+c.atk:'',c.def!=null?'DEF '+c.def:''].filter(Boolean).join(' · '),catalogId:String(c.id),language:p.language||'Unbekannt',textLanguage:c.lang==='de'?'Deutsch':'Englisch',score:(code?12:0)+(passMatch?10:0)+namescore+scanLangBonus(p,c.lang),exact:!!code&&(passMatch||similarity>=.72),numberMatch:!!code,passMatch,similarity,source:'YGOPRODeck',edition:p.edition,release:'',variants:[],image:c.card_images?.[0]?.image_url_small||'',})}
  }
- out.sort((a,b)=>b.score-a.score);if(out.some(c=>c.exact))out=out.filter(c=>c.exact);else if(out.some(c=>c.score>=3))out=out.filter(c=>c.score>=3);out=out.slice(0,40);
+ out.sort((a,b)=>b.score-a.score);out=out.filter(c=>c.numberMatch||c.passMatch||c.similarity>=.55);if(out.some(c=>c.exact))out=out.filter(c=>c.exact||c.passMatch||c.similarity>=.9);out=out.slice(0,40);
  if(out.length&&out.some(c=>c.set)){const setRows=await request(SCAN_YGO+'cardsets.php');if(Array.isArray(setRows)){for(const c of out){const row=setRows.find(x=>scnorm(x.set_name)===scnorm(c.set));c.release=row?.tcg_date||''}}}
  if(!out.length&&errors.length)throw Error('Yu-Gi-Oh!-Datenbank nicht erreichbar');
  return out.slice(0,40);
@@ -205,28 +215,27 @@ function scanPokemonText(c){return [c.effect,c.description,...(c.abilities||[]).
 async function scanPokemon(p){
  let res=[],errors=[];
  const request=async(url)=>{try{return await scanFetch(url)}catch(e){errors.push(e.message);return null}};
- const add=(rows,lang)=>{if(!Array.isArray(rows))return;for(const c of rows){const similarity=Math.max(0,...p.names.map(n=>scanNameScore(n,c.name)));const num=!!p.number&&scnum(c.localId)===scnum(p.number);const score=(num?7:0)+(similarity>=.95?5:similarity>=.75?3:similarity>=.5?1:0);if(!score||!c.id)continue;const prior=res.find(x=>x.id===c.id);if(!prior)res.push({...c,lang,score});else if(score>prior.score||(score===prior.score&&lang===p.lang))Object.assign(prior,c,{lang,score})}};
+ const add=(rows,lang)=>{if(!Array.isArray(rows))return;for(const c of rows){const similarity=Math.max(0,...p.names.map(n=>scanNameScore(n,c.name)));const num=!!p.number&&scnum(c.localId)===scnum(p.number);const score=(num?7:0)+(similarity>=.95?7:similarity>=.75?4:similarity>=.55?2:0)+scanLangBonus(p,lang);if((!num&&similarity<.55)||!c.id)continue;const prior=res.find(x=>x.id===c.id);if(!prior)res.push({...c,lang,score,similarity});else if(score>prior.score||(score===prior.score&&lang===p.lang))Object.assign(prior,c,{lang,score,similarity})}};
  const query=async(name,lang,withNum)=>{const prefix=name?'name='+encodeURIComponent(name):'';const nums=withNum&&p.number?[...new Set([String(p.number),scnum(p.number)])]:[''];await Promise.all(nums.map(async num=>{const parts=[prefix,num?'localId='+encodeURIComponent('eq:'+num):''].filter(Boolean);if(parts.length)add(await request(SCAN_PK+lang+'/cards?'+parts.join('&')),lang)}))};
  await Promise.all(p.names.slice(0,2).flatMap(name=>scanLangOrder(p).map(lang=>query(name,lang,!!p.number))));
  if(!res.some(c=>c.score>=10)){const terms=scanTokens(p.names).filter(n=>!p.names.slice(0,2).includes(n)).slice(0,2);await Promise.all(scanLangOrder(p).flatMap(lang=>[...terms.map(n=>query(n,lang,!!p.number)),...(p.number?[query('',lang,true)]:[]),...(p.number&&p.names[0]?[query(p.names[0],lang,false)]:[])]))}
  res.sort((a,b)=>b.score-a.score);
- if(res.some(c=>c.score>=10))res=res.filter(c=>c.score>=10);
- else if(res.some(c=>c.score>=7))res=res.filter(c=>c.score>=7);
+ if(res.some(c=>c.score>=11))res=res.filter(c=>c.score>=11||c.similarity>=.95);
  if(!res.length&&errors.length)throw Error('Pokémon-Datenbank nicht erreichbar');
  const out=[];
- await Promise.all(res.slice(0,10).map(async brief=>{
+ await Promise.all(res.slice(0,14).map(async brief=>{
   try{
    const c=await scanFetch(SCAN_PK+brief.lang+'/cards/'+encodeURIComponent(brief.id));if(!c)return;
    const set=c.set?.id?await scanFetch(SCAN_PK+brief.lang+'/sets/'+encodeURIComponent(c.set.id)).catch(()=>null):null;
    const total=String(set?.cardCount?.official??c.set?.cardCount?.official??'');
    const number=c.localId??brief.localId??'';
-   const exact=!!p.number&&scnum(number)===scnum(p.number)&&brief.score>=12;
+   const numberMatch=!!p.number&&scnum(number)===scnum(p.number);const totalMatch=!!p.total&&p.total===total;
    const variantLabels={normal:'Normal',holo:'Holo',reverse:'Reverse Holo',firstEdition:'1. Auflage',wPromo:'W-Promo'};
    let variants=Object.keys(c.variants||{}).filter(k=>c.variants[k]===true&&variantLabels[k]).map(k=>variantLabels[k]);
    if(Array.isArray(c.variants_detailed)&&c.variants_detailed.length>1)variants=[...new Set([...variants,...c.variants_detailed.map(v=>v.type||v.variantId).filter(Boolean).map(String)])];
    const setCodes=[set?.abbreviation?.official,set?.abbreviation?.tcg,c.set?.id,set?.id].filter(Boolean).map(scNormCode);
    const setMatch=setCodes.some(code=>code.length>=2&&new RegExp('(?:^|[^A-Z0-9])'+code+'(?:[^A-Z0-9]|$)','i').test(p.text));
-   out.push({game:'Pokémon',name:c.name||brief.name,number:number+(total?'/'+total:''),set:c.set?.name||set?.name||'',rarity:c.rarity||'',text:scanPokemonText(c),type:c.category||'',details:[c.hp!=null?c.hp+' KP':'',(c.types||[]).join(', '),c.stage||'',c.illustrator?'Illustrator: '+c.illustrator:''].filter(Boolean).join(' · '),catalogId:c.id||brief.id,language:p.language||(brief.lang==='de'?'Deutsch':'Englisch'),textLanguage:brief.lang==='de'?'Deutsch':'Englisch',score:brief.score+(p.total&&p.total===total?3:0)+(setMatch?5:0),exact,source:'TCGdex',release:set?.releaseDate||'',variants,image:c.image&&/^https:\/\//.test(c.image)?c.image+'/low.webp':'',edition:p.edition});
+   out.push({game:'Pokémon',name:c.name||brief.name,number:number+(total?'/'+total:''),set:c.set?.name||set?.name||'',rarity:c.rarity||'',text:scanPokemonText(c),type:c.category||'',details:[c.hp!=null?c.hp+' KP':'',(c.types||[]).join(', '),c.stage||'',c.illustrator?'Illustrator: '+c.illustrator:''].filter(Boolean).join(' · '),catalogId:c.id||brief.id,language:p.language||'Unbekannt',textLanguage:brief.lang==='de'?'Deutsch':'Englisch',score:brief.score+(totalMatch?5:0)+(setMatch?7:0)-(p.total&&total&&!totalMatch?5:0),exact:numberMatch&&brief.similarity>=.8&&(totalMatch||setMatch),numberMatch,totalMatch,similarity:brief.similarity,source:'TCGdex',release:set?.releaseDate||'',variants,image:c.image&&/^https:\/\//.test(c.image)?c.image+'/low.webp':'',edition:p.edition});
   }catch(e){errors.push(e.message)}
  }));
  if(!out.length&&errors.length)throw Error('Pokémon-Kartendetails nicht erreichbar');
@@ -243,8 +252,15 @@ async function scanFocus(track){try{const caps=track.getCapabilities?.()||{};con
 function scanResolution(c){return c.width+' × '+c.height+' px'}
 function scanResize(c,maxEdge){const scale=Math.min(1,maxEdge/Math.max(c.width,c.height));const t=document.createElement('canvas');t.width=Math.max(1,Math.round(c.width*scale));t.height=Math.max(1,Math.round(c.height*scale));const ctx=t.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(c,0,0,t.width,t.height);return t}
 function scanContrast(c){const ctx=c.getContext('2d',{willReadFrequently:true}),img=ctx.getImageData(0,0,c.width,c.height),d=img.data,hist=new Uint32Array(256);for(let i=0;i<d.length;i+=4){const x=(d[i]*.299+d[i+1]*.587+d[i+2]*.114)|0;hist[x]++;d[i]=d[i+1]=d[i+2]=x}let low=0,high=255,n=d.length/4,a=0,b=0;while(low<255&&(a+=hist[low])<n*.025)low++;while(high>0&&(b+=hist[high])<n*.025)high--;const range=Math.max(65,high-low);for(let i=0;i<d.length;i+=4){const x=Math.max(0,Math.min(255,(d[i]-low)*255/range));d[i]=d[i+1]=d[i+2]=x}ctx.putImageData(img,0,0);return c}
-function scanOCRStrip(c){const w=Math.min(1600,Math.max(1000,c.width)),parts=[[0,.22],[.48,.72],[.80,1]],gap=30,scale=w/c.width;const t=document.createElement('canvas');t.width=w;t.height=parts.reduce((sum,[a,b])=>sum+Math.round((b-a)*c.height*scale)+gap,0);const ctx=t.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,t.width,t.height);ctx.imageSmoothingQuality='high';let y=0;for(const [a,b] of parts){const h=Math.round((b-a)*c.height*scale);ctx.drawImage(c,0,c.height*a,c.width,c.height*(b-a),0,y,w,h);y+=h+gap}return scanContrast(t)}
+function scanOCRStrip(c,enhance=false){const w=Math.min(1600,Math.max(1000,c.width)),parts=[[0,.22],[.48,.72],[.80,1]],gap=30,scale=w/c.width;const t=document.createElement('canvas');t.width=w;t.height=parts.reduce((sum,[a,b])=>sum+Math.round((b-a)*c.height*scale)+gap,0);const ctx=t.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,t.width,t.height);ctx.imageSmoothingQuality='high';let y=0;for(const [a,b] of parts){const h=Math.round((b-a)*c.height*scale);ctx.drawImage(c,0,c.height*a,c.width,c.height*(b-a),0,y,w,h);y+=h+gap}return enhance?scanLocalContrast(t):scanContrast(t)}
 
+// Local contrast preserves small lettering where a sleeve causes uneven illumination.
+function scanLocalContrast(c){const ctx=c.getContext('2d',{willReadFrequently:true}),img=ctx.getImageData(0,0,c.width,c.height),d=img.data,w=c.width,h=c.height,g=new Uint8Array(w*h),integral=new Uint32Array((w+1)*(h+1));for(let y=0;y<h;y++){let sum=0;for(let x=0;x<w;x++){let i=y*w+x,j=i*4;const v=(d[j]*.299+d[j+1]*.587+d[j+2]*.114)|0;g[i]=v;sum+=v;integral[(y+1)*(w+1)+x+1]=integral[y*(w+1)+x+1]+sum}}const r=Math.max(10,Math.round(w*.018));for(let y=0;y<h;y++){const y0=Math.max(0,y-r),y1=Math.min(h,y+r+1);for(let x=0;x<w;x++){const x0=Math.max(0,x-r),x1=Math.min(w,x+r+1),mean=(integral[y1*(w+1)+x1]-integral[y0*(w+1)+x1]-integral[y1*(w+1)+x0]+integral[y0*(w+1)+x0])/((x1-x0)*(y1-y0)),i=y*w+x,v=Math.max(0,Math.min(255,128+(g[i]-mean)*2.8+(g[i]-128)*.42)),j=i*4;d[j]=d[j+1]=d[j+2]=v}}ctx.putImageData(img,0,0);return c}
+function scanTitleCrop(c,enhance){const t=document.createElement('canvas'),h=c.height*.21;t.width=Math.min(1800,Math.max(1200,c.width));t.height=Math.round(h*t.width/c.width);const ctx=t.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(c,0,0,c.width,h,0,0,t.width,t.height);return enhance?scanLocalContrast(t):scanContrast(t)}
+function scanTitleFromOCR(data,strip){const top=strip.height*.31;const lines=(data.lines||[]).filter(l=>l.bbox&&l.bbox.y0<top).sort((a,b)=>a.bbox.y0-b.bbox.y0);return lines.length?lines.map(l=>l.text).join('\n'):String(data.text||'').split('\n').slice(0,2).join('\n')}
+function scanPatch(img,game){const c=document.createElement('canvas');c.width=32;c.height=32;const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;const ctx=c.getContext('2d',{willReadFrequently:true});const y=game==='Yu-Gi-Oh!'?.19:.18,hh=game==='Yu-Gi-Oh!'?.39:.35;ctx.drawImage(img,w*.20,h*y,w*.60,h*hh,0,0,32,32);const d=ctx.getImageData(0,0,32,32).data;let out=[];for(let i=0;i<d.length;i+=4)out.push(d[i]*.299+d[i+1]*.587+d[i+2]*.114);return out}
+function scanPatchSimilarity(a,b){let same=0,n=0;for(let y=1;y<31;y++)for(let x=1;x<29;x++){const i=y*32+x,da=a[i+2]-a[i],db=b[i+2]-b[i];if(Math.abs(da)>9&&Math.abs(db)>9){n++;if(Math.sign(da)===Math.sign(db))same++}}return n>=70?same/n:0}
+async function scanImageRank(s,results){if(!s.canvas||!results.length)return;const candidates=[...new Map(results.filter(c=>c.image&&c.catalogId).slice(0,24).map(c=>[c.game+c.catalogId,c])).values()].slice(0,6);const patches={};await Promise.all(candidates.map(async c=>{try{const im=new Image();im.crossOrigin='anonymous';const timer=new Promise((_,no)=>setTimeout(()=>no(Error('timeout')),1800));im.src=c.image;await Promise.race([im.decode(),timer]);patches[c.game]??=scanPatch(s.canvas,c.game);const confidence=scanPatchSimilarity(patches[c.game],scanPatch(im,c.game));if(confidence>.66){for(const x of results.filter(x=>x.game===c.game&&x.catalogId===c.catalogId)){x.visualMatch=confidence;x.score+=Math.min(3,Math.round((confidence-.60)*10))}}}catch(e){}}))}
 async function scanCamera(s){
  if(!scanActive(s)||s.busy)return;scanStopCamera(s);
  if(!navigator.mediaDevices?.getUserMedia){scanMsg(s,'Kamera nicht verfügbar. Verwende „Foto aufnehmen / auswählen“.');return}
@@ -252,13 +268,14 @@ async function scanCamera(s){
   const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1920},frameRate:{ideal:24,max:30}},audio:false});
   await scanFocus(stream.getVideoTracks()[0]);
   if(!scanActive(s)){stream.getTracks().forEach(t=>t.stop());return}
-  s.stream=stream;const v=document.getElementById('scVideo');v.hidden=false;document.getElementById('scAim').hidden=false;document.getElementById('scPreview').hidden=true;v.srcObject=stream;await v.play();if(!scanActive(s))return;scanMsg(s,'Kamera: '+v.videoWidth+' × '+v.videoHeight+' px. Karte formatfüllend ins Rechteck halten und scharfstellen lassen.');
-  let previous=null,stable=0,mini=document.createElement('canvas');mini.width=40;mini.height=56;
+  s.stream=stream;const v=document.getElementById('scVideo');v.hidden=false;document.getElementById('scAim').hidden=false;document.getElementById('scPreview').hidden=true;v.srcObject=stream;await v.play();if(!scanActive(s))return;scanMsg(s,'Kamera: '+v.videoWidth+' × '+v.videoHeight+' px. Bei Schutzfolie: leicht vom Licht weg neigen und ruhig halten.');
+  let previous=null,stable=0,best=null,bestQuality=-Infinity,mini=document.createElement('canvas');mini.width=40;mini.height=56;
   s.timer=setInterval(()=>{if(!scanActive(s)||s.busy||!v.videoWidth||!document.getElementById('scAuto').checked)return;
    const ctx=mini.getContext('2d',{willReadFrequently:true});ctx.drawImage(v,videoCropX(v),videoCropY(v),v.videoWidth-2*videoCropX(v),v.videoHeight-2*videoCropY(v),0,0,40,56);
    const data=ctx.getImageData(0,0,40,56).data,gray=[];let detail=0,diff=0;for(let i=0;i<data.length;i+=4){let a=(data[i]+data[i+1]+data[i+2])/3;gray.push(a);if(gray.length%40!==1)detail+=Math.abs(a-gray[gray.length-2]);if(previous)diff+=Math.abs(a-previous[gray.length-1])}
    stable=previous&&diff/gray.length<4&&detail/gray.length>6?stable+1:0;previous=gray;
-   if(stable>=6){clearInterval(s.timer);s.timer=null;scanAnalyze(s,scanCanvas(v))}
+   if(!stable){best=null;bestQuality=-Infinity}if(stable>=2&&stable%2===0){const hot=gray.filter(x=>x>249).length/gray.length,quality=detail/gray.length-25*hot;if(quality>bestQuality){bestQuality=quality;best=scanCanvas(v)}}
+   if(stable>=6){clearInterval(s.timer);s.timer=null;scanAnalyze(s,best||scanCanvas(v))}
   },250)
  }catch(e){scanStopCamera(s);scanMsg(s,'Kamera konnte nicht geöffnet werden. Prüfe die Kameraberechtigung oder wähle ein Foto.')}
 }
@@ -286,21 +303,25 @@ async function scanAnalyze(s,canvas){
  try{
   scanMsg(s,'Texterkennung wird vorbereitet … Beim ersten Mal werden Sprachdaten geladen.');
   const w=await scanGetWorker();if(!scanActive(s))return;
-  const primary=await w.recognize(scanOCRStrip(canvas));if(!scanActive(s))return;
-  let p=scanParse(primary.data.text);const selectedGame=document.getElementById('scGame').value;
+  const protective=document.getElementById('scSleeve').checked;
+  const strip=scanOCRStrip(canvas,protective);
+  const primary=await w.recognize(strip);if(!scanActive(s))return;
+  let p=scanParse(primary.data.text,scanTitleFromOCR(primary.data,strip));
+  const selectedGame=document.getElementById('scGame').value;
   scanApplyParsed(s,p);
-  if(p.names.length||p.codes.length||p.number)await scanLookup(s,p,true);
+  if(p.names.length||p.codes.length||p.number||p.passcodes.length)await scanLookup(s,p,true);
   if(!scanActive(s))return;
-  if(!s.candidates.some(c=>c.exact||c.score>=10)){
-   scanMsg(s,'Detailsuche: Das gesamte Foto wird geprüft …');
-   const full=await w.recognize(scanContrast(scanResize(canvas,2000)));if(!scanActive(s))return;
-   const f=scanParse(full.data.text,primary.data.text.split('\n').slice(0,3).join('\n'));
-   f.codes=[...new Set([...p.codes,...f.codes])];f.number=f.number||p.number;f.total=f.total||p.total;f.game=f.game||p.game;f.lang=f.lang||p.lang;f.text=full.data.text+'\n'+primary.data.text;
+  if(!s.candidates.some(c=>c.exact)){
+   scanMsg(s,'Präzisionssuche: Kartenname und Nummer werden erneut gelesen …');
+   let title;await w.setParameters({tessedit_pageseg_mode:'6'});try{title=await w.recognize(scanTitleCrop(canvas,!protective))}finally{await w.setParameters({tessedit_pageseg_mode:'11'})}if(!scanActive(s))return;
+   const full=await w.recognize(protective?scanContrast(scanResize(canvas,2000)):scanLocalContrast(scanResize(canvas,2000)));if(!scanActive(s))return;
+   const f=scanParse(full.data.text+'\n'+primary.data.text,title.data.text);
+   f.codes=[...new Set([...f.codes,...p.codes])];f.passcodes=[...new Set([...f.passcodes,...p.passcodes])];f.number=f.number||p.number;f.total=f.total||p.total;f.game=f.game||p.game;f.lang=f.lang||p.lang;
    if(selectedGame==='Auto')document.getElementById('scGame').value='Auto';
    const old=s.candidates.slice();scanApplyParsed(s,f);
-   if(f.names.length||f.codes.length||f.number)await scanLookup(s,f,true);
-   if(!s.candidates.length&&old.length){s.candidates=old;scanShowMatches(s);scanMsg(s,'Mögliche Ausgaben gefunden. Bitte die passende Karte auswählen.')}
-   if(!s.candidates.length)scanMsg(s,'Keine sichere Erkennung. Die Aufnahme muss scharf und formatfüllend sein. Name oder Kartennummer können korrigiert werden.');
+   if(f.names.length||f.codes.length||f.number||f.passcodes.length)await scanLookup(s,f,true);
+   if(!s.candidates.length&&old.length){s.candidates=old.map(c=>({...c,exact:false}));scanShowMatches(s);scanMsg(s,'Mögliche Ausgaben gefunden. Bitte die passende Karte auswählen.')}
+   if(!s.candidates.length)scanMsg(s,'Keine sichere Erkennung. Bei Schutzfolie: leicht schräg zum Licht halten, Blitz vermeiden. Name oder Kartennummer können korrigiert werden.');
   }
  }catch(e){scanMsg(s,'Texterkennung fehlgeschlagen: '+e.message+'. Du kannst Name oder Nummer eingeben und suchen.')}
  finally{scanOCRBusy=false;scanBusy(s,false)}
@@ -315,17 +336,18 @@ async function scanLookup(s,p,keepBusy=false){
   await Promise.all((game==='Auto'?(p.game?[p.game]:['Pokémon','Yu-Gi-Oh!']):[game]).map(search));
   if(game==='Auto'&&p.game&&!results.length&&p.names.length&&!p.codes.length&&!p.number)await search(p.game==='Pokémon'?'Yu-Gi-Oh!':'Pokémon');
   if(!scanActive(s))return;
+  await scanImageRank(s,results.sort((a,b)=>b.score-a.score));if(!scanActive(s))return;
   s.candidates=results.sort((a,b)=>b.score-a.score);
   scanShowMatches(s);
   if(!s.candidates.length){scanMsg(s,(errors.length?errors.join(' · ')+'. ':'Keine eindeutige Karte gefunden. ')+'Name oder Kartennummer korrigieren und erneut suchen.');return}
   const top=s.candidates[0];
   const rivals=s.candidates.filter(x=>x.score>=top.score-2);
-  if(rivals.length===1&&top.exact){scanChoose(s,0);scanMsg(s,'Passender Datensatz gefunden. Bitte Ausgabe und Rarität vor dem Speichern kontrollieren.')}
+  if(rivals.length===1&&top.exact&&top.score>=16){scanChoose(s,0);scanMsg(s,'Passender Datensatz gefunden. Bitte Ausgabe und Rarität vor dem Speichern kontrollieren.')}
   else scanMsg(s,s.candidates.length+' mögliche Ausgaben gefunden. Bitte die richtige Karte auswählen.');
  }finally{if(!keepBusy)scanBusy(s,false)}
 }
 function scanShowMatches(s){
- document.getElementById('scMatches').innerHTML=s.candidates.length?'<h3>Passende Ausgaben</h3>'+s.candidates.map((c,i)=>'<button type="button" class="sc-match" data-i="'+i+'"><strong>'+esc(c.name)+'</strong><span>'+esc([c.number,c.set,c.rarity].filter(Boolean).join(' · ')||'Ausgabe unbekannt')+'</span></button>').join(''):'';
+ document.getElementById('scMatches').innerHTML=s.candidates.length?'<h3>Passende Ausgaben</h3>'+s.candidates.map((c,i)=>'<button type="button" class="sc-match" data-i="'+i+'"><div style="display:flex;align-items:center;gap:12px;width:100%">'+(c.image?'<img loading="lazy" src="'+esc(c.image)+'" alt="" style="width:50px;height:70px;object-fit:contain;flex-shrink:0">':'')+'<div style="text-align:left"><strong>'+esc(c.name)+'</strong><div>'+esc([c.number,c.set,c.rarity,c.textLanguage].filter(Boolean).join(' · ')||'Ausgabe unbekannt')+'</div><small>'+esc(c.exact?'Nummer und Name abgeglichen':c.numberMatch?'Nummer passt – Name prüfen':c.passMatch?'Kartencode passt – Ausgabe prüfen':'Möglicher Treffer – bitte prüfen')+'</small></div></div></button>').join(''):'';
  document.querySelectorAll('.sc-match').forEach(b=>b.onclick=()=>scanChoose(s,+b.dataset.i))
 }
 function scanChoose(s,i){
@@ -347,14 +369,14 @@ function scanSave(s,f){
  scanMsg(s,'Nächste Karte: Kamera erneut öffnen oder Foto auswählen.');
 }
 function scannerModal(){
- scanDispose();openModal('Smart Scanner 3.0',`<div id="smartScanner"><p class="muted">Halte die Karte formatfüllend und ohne Spiegelungen ins Rechteck. Warte, bis der kleine Text scharf ist. Alternativ ein scharfes Foto mit der Handykamera aufnehmen.</p><div class="toolbar"><button class="primary" id="scOpen">Kamera öffnen</button><button id="scCapture" type="button">Foto jetzt</button></div><label class="sc-check"><input id="scAuto" type="checkbox" checked> Automatisch bei ruhigem Bild fotografieren</label><div class="sc-camera"><video id="scVideo" autoplay playsinline muted hidden></video><div id="scAim" hidden></div><img id="scPreview" alt="Dein Kartenfoto" hidden></div><div class="field"><label>Alternativ: Foto aufnehmen / auswählen</label><input id="scFile" type="file" accept="image/*" capture="environment"></div><div id="scResolution" class="muted" aria-live="polite"></div><div id="scStatus" class="notice" role="status">Bereit zum Scannen.</div><div class="form-grid"><div class="field"><label>Spiel</label><select id="scGame"><option>Auto</option><option>Pokémon</option><option>Yu-Gi-Oh!</option></select></div><div class="field"><label>Sprache für Suche</label><select id="scLang"><option>Auto</option><option>Deutsch</option><option>Englisch</option></select></div><div class="field wide"><label>Kartenname (kann korrigiert werden)</label><input id="scName" placeholder="Wird automatisch ermittelt"></div><div class="field wide"><label>Set-/Kartennummer (kann korrigiert werden)</label><input id="scNumber" placeholder="Wird automatisch ermittelt"></div></div><div class="toolbar"><button id="scSearch">Erneut suchen</button><button id="scManual">Ohne Datenbanktreffer erfassen</button></div><details><summary>Erkannter Fototext</summary><textarea id="scText" rows="5"></textarea></details><div id="scMatches"></div><div id="scResult"></div><p class="muted">OCR + Datenbankabgleich, keine optische Folien-/Raritätsprüfung. Neu veröffentlichte Karten können fehlen. Preise werden nicht aus einem Foto ermittelt.</p></div>`);
+ scanDispose();openModal('Smart Scanner 4.0',`<div id="smartScanner"><p class="muted">Karte formatfüllend ins Rechteck halten. Bei Schutzfolien: leicht vom Licht weg neigen, bis keine hellen Spiegelungen auf Name oder Nummer liegen. Deutsch und Englisch werden automatisch gesucht.</p><div class="toolbar"><button class="primary" id="scOpen">Kamera öffnen</button><button id="scCapture" type="button">Foto jetzt</button></div><label class="sc-check"><input id="scAuto" type="checkbox" checked> Automatisch bei ruhigem Bild fotografieren</label><label class="sc-check"><input id="scSleeve" type="checkbox" checked> Schutzfolien-Modus (lokaler Kontrast gegen ungleichmäßige Beleuchtung)</label><div class="sc-camera"><video id="scVideo" autoplay playsinline muted hidden></video><div id="scAim" hidden></div><img id="scPreview" alt="Dein Kartenfoto" hidden></div><div class="field"><label>Alternativ: Foto aufnehmen / auswählen</label><input id="scFile" type="file" accept="image/*" capture="environment"></div><div id="scResolution" class="muted" aria-live="polite"></div><div id="scStatus" class="notice" role="status">Bereit zum Scannen.</div><div class="form-grid"><div class="field"><label>Spiel</label><select id="scGame"><option>Auto</option><option>Pokémon</option><option>Yu-Gi-Oh!</option></select></div><div class="field"><label>Sprache für Suche</label><select id="scLang"><option>Auto</option><option>Deutsch</option><option>Englisch</option></select></div><div class="field wide"><label>Kartenname (kann korrigiert werden)</label><input id="scName" placeholder="Wird automatisch ermittelt"></div><div class="field wide"><label>Set-/Kartennummer (kann korrigiert werden)</label><input id="scNumber" placeholder="Wird automatisch ermittelt"></div></div><div class="toolbar"><button id="scSearch">Erneut suchen</button><button id="scManual">Ohne Datenbanktreffer erfassen</button></div><details><summary>Erkannter Fototext</summary><textarea id="scText" rows="5"></textarea></details><div id="scMatches"></div><div id="scResult"></div><p class="muted">OCR + Datenbankabgleich; Bildvergleich sofern Datenbankbilder technisch verfügbar sind. Schutzfolien-Kontrast kann Spiegelungen mindern, aber verdeckte Schrift nicht wiederherstellen. Keine sichere optische Folien-/Raritätsprüfung. Neu veröffentlichte Karten können fehlen. Preise werden nicht aus einem Foto ermittelt.</p></div>`);
  const s={profileId:profile().id,stream:null,timer:null,busy:false,count:0,parsed:null,photo:'',candidates:[]};scanSession=s;
  scanGetWorker().catch(()=>{});
  document.getElementById('scOpen').onclick=()=>scanCamera(s);
  document.getElementById('scCapture').onclick=()=>{const v=document.getElementById('scVideo');if(s.stream&&v.videoWidth)scanAnalyze(s,scanCanvas(v));else if(s.canvas)scanAnalyze(s,s.canvas);else scanMsg(s,'Öffne zuerst die Kamera oder wähle ein Foto.')};
  document.getElementById('scFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const canvas=await scanFromFile(file);if(scanActive(s))scanAnalyze(s,canvas)}catch(err){scanMsg(s,'Das Bild konnte nicht gelesen werden. Bitte erneut fotografieren.')}e.target.value=''};
  document.getElementById('scManual').onclick=()=>{if(s.busy)return;const game=document.getElementById('scGame').value,name=document.getElementById('scName').value.trim(),number=document.getElementById('scNumber').value.trim();if(game==='Auto'||!name){scanMsg(s,'Bitte Spiel und Kartenname bestätigen.');return}s.candidates=[{game,name,number,set:'',rarity:'',text:document.getElementById('scText').value,language:s.parsed?.language||'Unbekannt',source:'OCR / manuell – nicht abgeglichen',variants:[],edition:s.parsed?.edition||''}];scanChoose(s,0);scanMsg(s,'Kein Datenbanktreffer. Nur bestätigte Angaben speichern; Set und Rarität bleiben bei fehlenden Angaben unbekannt.')};
- document.getElementById('scSearch').onclick=()=>{const name=document.getElementById('scName').value.trim(),num=document.getElementById('scNumber').value.trim(),lang=document.getElementById('scLang').value;const p=scanParse(num+'\n'+document.getElementById('scText').value,name);if(name)p.names=[name];if(num){const manual=scanParse(num);p.codes=manual.codes;p.number=manual.number||(/^[A-Z]{0,3}\d+$/i.test(num)?num:'');p.total=manual.total}if(lang!=='Auto'){p.lang=lang==='Deutsch'?'de':'en';p.language=lang}if(!p.names.length&&!p.codes.length&&!p.number){scanMsg(s,'Bitte Kartenname oder Kartennummer eingeben.');return}s.parsed=p;scanLookup(s,p)};
+ document.getElementById('scSearch').onclick=()=>{const name=document.getElementById('scName').value.trim(),num=document.getElementById('scNumber').value.trim(),lang=document.getElementById('scLang').value;const p=scanParse(num+'\n'+document.getElementById('scText').value,name);if(name)p.names=[name];if(num){const manual=scanParse(num);p.codes=manual.codes;p.passcodes=manual.passcodes;p.number=manual.number||(/^[A-Z]{0,3}\d+$/i.test(num)?num:'');p.total=manual.total}if(lang!=='Auto'){p.lang=lang==='Deutsch'?'de':'en';p.language=lang}if(!p.names.length&&!p.codes.length&&!p.number&&!p.passcodes.length){scanMsg(s,'Bitte Kartenname oder Kartennummer eingeben.');return}s.parsed=p;scanLookup(s,p)};
 }
 function scanCardDetails(id){const c=profile().cards.find(x=>x.id===id);if(!c)return;openModal(c.name,'<div class="sc-info">'+(c.photo||c.image?'<img alt="Karte" src="'+esc(c.photo||c.image)+'">':'')+'<div><p>'+esc([c.set,c.number,c.rarity,c.variant,c.edition].filter(Boolean).join(' · '))+'</p><p>'+esc(c.cardType||'')+' '+esc(c.cardDetails||'')+'</p><p>'+esc(c.releaseDate?'Set-Veröffentlichung: '+c.releaseDate:'')+'</p><small>'+esc(c.cardSource||'Manueller Eintrag')+'</small></div></div><h3>Kartentext / Effekte</h3><p class="sc-text">'+esc(c.cardText||'Noch kein Kartentext gespeichert.')+'</p><button onclick="editCard(\''+esc(c.id)+'\')">Bearbeiten</button>')}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&scanSession)scanStopCamera(scanSession)});
