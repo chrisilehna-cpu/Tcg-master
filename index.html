@@ -32,9 +32,9 @@ label{display:block;color:#b9c5d7;font-size:13px;margin:0 0 6px}.field{margin-bo
  <div class="brand"><div class="logo">T</div><div><h1>TCG MASTER</h1><small>Deine Karten. Deine Decks. Deine Sammlung.</small></div></div>
  <div class="top-actions"><select id="profileSelect" class="profile-select" aria-label="Sammlungsprofil"></select><button class="small" id="profileManage">Profile</button></div>
 </header>
-<div class="menu-heading"><strong>Hauptmenü</strong><span>RC15 · Einzeilen-Scanner</span></div><nav class="nav" id="nav" aria-label="Hauptmenü"><button type="button" data-page="dashboard" style="--tile:#79e4d3" class="active" aria-current="page"><span class="tile-icon" aria-hidden="true">⌂</span><span class="tile-title">Übersicht</span><span class="tile-desc">Dein Startpunkt</span></button><button type="button" data-page="collection" style="--tile:#91caff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">▤</span><span class="tile-title">Sammlung</span><span class="tile-desc">Karten & Scanner</span></button><button type="button" data-page="market" style="--tile:#ffd180" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">★</span><span class="tile-title">Premium-Binder</span><span class="tile-desc">Deine Top-Karten</span></button><button type="button" data-page="decks" style="--tile:#b8a5ff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">▣</span><span class="tile-title">Deck-Builder</span><span class="tile-desc">Decks erstellen</span></button><button type="button" data-page="simulator" style="--tile:#79e4d3" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">◉</span><span class="tile-title">Simulation</span><span class="tile-desc">Starthände testen</span></button><button type="button" data-page="smart" style="--tile:#ff9fb8" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">♡</span><span class="tile-title">Wünsche & Markt</span><span class="tile-desc">Preise & Radar</span></button><button type="button" data-page="tournament" style="--tile:#ffd180" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">♜</span><span class="tile-title">Turnier & Training</span><span class="tile-desc">Matches & Training</span></button><button type="button" data-page="advanced" style="--tile:#b8a5ff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">⚗</span><span class="tile-title">Decklabor</span><span class="tile-desc">Decks optimieren</span></button><button type="button" data-page="backup" style="--tile:#91caff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">⚙</span><span class="tile-title">Daten & Backup</span><span class="tile-desc">Sichern & importieren</span></button></nav>
+<div class="menu-heading"><strong>Hauptmenü</strong><span>RC16 · Katalog-Scanner</span></div><nav class="nav" id="nav" aria-label="Hauptmenü"><button type="button" data-page="dashboard" style="--tile:#79e4d3" class="active" aria-current="page"><span class="tile-icon" aria-hidden="true">⌂</span><span class="tile-title">Übersicht</span><span class="tile-desc">Dein Startpunkt</span></button><button type="button" data-page="collection" style="--tile:#91caff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">▤</span><span class="tile-title">Sammlung</span><span class="tile-desc">Karten & Scanner</span></button><button type="button" data-page="market" style="--tile:#ffd180" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">★</span><span class="tile-title">Premium-Binder</span><span class="tile-desc">Deine Top-Karten</span></button><button type="button" data-page="decks" style="--tile:#b8a5ff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">▣</span><span class="tile-title">Deck-Builder</span><span class="tile-desc">Decks erstellen</span></button><button type="button" data-page="simulator" style="--tile:#79e4d3" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">◉</span><span class="tile-title">Simulation</span><span class="tile-desc">Starthände testen</span></button><button type="button" data-page="smart" style="--tile:#ff9fb8" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">♡</span><span class="tile-title">Wünsche & Markt</span><span class="tile-desc">Preise & Radar</span></button><button type="button" data-page="tournament" style="--tile:#ffd180" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">♜</span><span class="tile-title">Turnier & Training</span><span class="tile-desc">Matches & Training</span></button><button type="button" data-page="advanced" style="--tile:#b8a5ff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">⚗</span><span class="tile-title">Decklabor</span><span class="tile-desc">Decks optimieren</span></button><button type="button" data-page="backup" style="--tile:#91caff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">⚙</span><span class="tile-title">Daten & Backup</span><span class="tile-desc">Sichern & importieren</span></button></nav>
 <main id="content"></main>
-<div class="footer">TCG Master Professional RC15 · Lokale Testversion · Deine Daten bleiben zunächst auf diesem Gerät.</div>
+<div class="footer">TCG Master Professional RC16 · Lokale Testversion · Deine Daten bleiben zunächst auf diesem Gerät.</div>
 </div>
 <div class="modal" id="modal"><div class="modal-box"><div class="modal-head"><h3 id="modalTitle"></h3><button id="modalClose">✕</button></div><div id="modalBody"></div></div></div>
 <input type="file" id="importFile" accept="application/json" hidden>
@@ -221,50 +221,64 @@ function scanLangOrder(p){return p.lang==='en'?['en','de']:['de','en']}
 async function scanYgo(p){
  const cards=new Map(),sets=new Map(),errors=[];
  const request=async(url)=>{try{return await scanFetch(url)}catch(e){errors.push(e.message);return null}};
- const add=(rows,lang)=>{for(const c of rows?.data||[]){const key=c.id,prior=cards.get(key);if(!prior||scanYgoIdentitySimilarity(p,c.name)+scanLangBonus(p,lang)*.12>scanYgoIdentitySimilarity(p,prior.name)+scanLangBonus(p,prior.lang)*.12)cards.set(key,{...c,lang})}};
- // The eight-digit identifier returns all printings in one fast request.
- const langs=scanLangOrder(p),preferred=langs[0];
- const byId=async id=>{const url=SCAN_YGO+'cardinfo.php?id='+encodeURIComponent(id);const primary=await request(url+(preferred==='de'?'&language=de':''));add(primary,preferred);if(!primary?.data?.length){const secondary=langs[1];add(await request(url+(secondary==='de'?'&language=de':'')),secondary)}};
- await Promise.all((p.passcodes||[]).slice(0,3).map(byId));
- const hasPrint=[...cards.values()].some(c=>(c.card_sets||[]).some(set=>p.codes.some(code=>scanYgoCodeMatches(code,set.set_code))));
- if(p.codes.length&&!hasPrint){
-  const codeQueries=[...new Set(p.codes.slice(0,4).flatMap(code=>[code,scset(code).replace(/-(?=[A-Z]?\d)/,'-EN')]))];
-  const ingest=raw=>{for(const set of (Array.isArray(raw)?raw:raw?.id?[raw]:[])){if(!p.codes.some(c=>scset(c)===scset(set.set_code)))continue;sets.set(String(set.id)+'/'+set.set_code+'/'+set.set_rarity,set)}};
-  (await Promise.all(codeQueries.map(q=>request(SCAN_YGO+'cardsetsinfo.php?setcode='+encodeURIComponent(q))))).forEach(ingest);
-  if(!sets.size)(await Promise.all([...new Set(p.codes.slice(0,3).map(scset))].filter(q=>!codeQueries.includes(q)).map(q=>request(SCAN_YGO+'cardsetsinfo.php?setcode='+encodeURIComponent(q))))).forEach(ingest);
-  const ids=[...new Set([...sets.values()].map(x=>x.id).filter(Boolean))].filter(id=>!cards.has(id)&&!cards.has(+id));
-  await Promise.all(ids.slice(0,4).map(byId));
+ const langs=scanLangOrder(p),preferred=langs[0],setCatalogue=p.codes.length?request(SCAN_YGO+'cardsets.php'):null;
+ const add=(rows,lang)=>{for(const c of rows?.data||[]){const key=String(c.id),prior=cards.get(key);if(!prior||scanYgoIdentitySimilarity(p,c.name)+scanLangBonus(p,lang)*.12>scanYgoIdentitySimilarity(p,prior.name)+scanLangBonus(p,prior.lang)*.12)cards.set(key,{...c,lang})}};
+ const langQuery=lang=>lang==='de'?'&language=de':'';
+ const byId=async id=>{if(cards.has(String(id)))return;const url=SCAN_YGO+'cardinfo.php?id='+encodeURIComponent(id);const primary=await request(url+langQuery(preferred));add(primary,preferred);if(!primary?.data?.length)add(await request(url+langQuery(langs[1])),langs[1])};
+ const matchingPrint=(c,correct=false)=>(c.card_sets||[]).some(set=>scanYgoPrintCode(p,set.set_code,correct));
+ await Promise.all((p.passcodes||[]).slice(0,2).map(byId));
+ // Exact codes are fast. Only genuine catalogue entries, not generated strings, can be saved.
+ if(p.codes.length&&![...cards.values()].some(c=>matchingPrint(c))){
+  const queries=[...new Set(p.codes.slice(0,3).flatMap(code=>[scset(code).replace(/-(?=[A-Z]?\d)/,'-EN'),code]))].slice(0,6);
+  const responses=await Promise.all(queries.map(q=>request(SCAN_YGO+'cardsetsinfo.php?setcode='+encodeURIComponent(q))));
+  for(const raw of responses)for(const set of Array.isArray(raw)?raw:raw?.id?[raw]:[]){if(!p.codes.some(code=>scanYgoCodeMatches(code,set.set_code)))continue;sets.set(String(set.id)+'/'+set.set_code+'/'+set.set_rarity,set)}
+  await Promise.all([...new Set([...sets.values()].map(x=>x.id).filter(Boolean))].slice(0,5).map(byId));
  }
- if(!p.numberOnly&&p.names.length&&!([...cards.values()].some(c=>scanYgoIdentitySimilarity(p,c.name)>=.86))){
-  const search=async(terms,order)=>{await scanBatch(terms.flatMap(name=>order.map(lang=>async()=>add(await request(SCAN_YGO+'cardinfo.php?fname='+encodeURIComponent(name)+(lang==='de'?'&language=de':'')),lang))),4)};
-  const first=[...new Set([...(p.titleNames||[]).slice(0,2),...p.names.slice(0,3)])].slice(0,4);
-  await search(first,[preferred]);
-  if(![...cards.values()].some(c=>scanYgoIdentitySimilarity(p,c.name)>=.86))await search(first,[langs[1]]);
-  if(![...cards.values()].some(c=>scanYgoIdentitySimilarity(p,c.name)>=.85))await search(scanTokens(p.names).filter(n=>!first.includes(n)).slice(0,8),langs);
+ // Search the real set catalogue on OCR errors. This checks BOTH the prefix and serial
+ // against all real printings in the matching set, even when title/password OCR failed.
+ let setRows=null;
+ const getSets=async()=>setRows??=await (setCatalogue||request(SCAN_YGO+'cardsets.php'));
+ const currentMatch=()=>[...cards.values()].some(c=>matchingPrint(c,!p.manual));
+ if(!p.manual&&p.codes.length&&!currentMatch()&&!sets.size){
+  const catalogue=await getSets();
+  const prefixes=p.codes.map(scanYgoSplit).filter(Boolean).map(x=>x.prefix);
+  const possible=(Array.isArray(catalogue)?catalogue:[]).map(row=>({row,cost:Math.min(...prefixes.map(prefix=>scanYgoOcrDistance(prefix,String(row.set_code||'').toUpperCase(),false))) })).filter(x=>x.row.set_name&&x.cost<=.48).sort((a,b)=>a.cost-b.cost);
+  const unique=[...new Map(possible.map(x=>[x.row.set_name,x])).values()].slice(0,4);
+  await scanBatch(unique.map(({row})=>async()=>{
+   const url=SCAN_YGO+'cardinfo.php?set='+encodeURIComponent(row.set_name);
+   const getMatches=async lang=>{const data=await request(url+langQuery(lang));return {data:(data?.data||[]).filter(c=>matchingPrint(c,true))}};
+   const primary=await getMatches(preferred);add(primary,preferred);
+   if(!primary.data.length)add(await getMatches(langs[1]),langs[1])
+  }),3);
  }
- if(!p.manual&&p.codes.length&&![...cards.values()].some(c=>(c.card_sets||[]).some(set=>scanYgoPrintCode(p,set.set_code,p.passcodes.includes(String(c.id))||scanYgoIdentitySimilarity(p,c.name)>=.85)))){
-  const variants=[...new Set(p.codes.slice(0,2).flatMap(scanYgoOcrVariants).map(code=>scset(code).replace(/-(?=[A-Z]?\d)/,'-EN')))].slice(0,8);
-  const rows=await Promise.all(variants.map(code=>request(SCAN_YGO+'cardsetsinfo.php?setcode='+encodeURIComponent(code))));
-  const found=[];for(const raw of rows)for(const set of Array.isArray(raw)?raw:raw?.id?[raw]:[]){const candidate=scanYgoPrintCode(p,set.set_code,true);if(!candidate?.corrected)continue;sets.set(String(set.id)+'/'+set.set_code+'/'+set.set_rarity,set);found.push(set.id)}
-  await Promise.all([...new Set(found)].filter(id=>id&&!cards.has(id)&&!cards.has(+id)).slice(0,3).map(byId))
+ // Name lookup is a supporting check, not a gate which discards a good code.
+ // Prefer distinctive last words from a damaged title; avoid broad queries if set search worked.
+ const goodTitle=()=>[...cards.values()].some(c=>scanYgoIdentitySimilarity(p,c.name)>=.85);
+ if(!p.numberOnly&&p.names.length&&!goodTitle()&&(!currentMatch()||p.trustedTitle?.length&&[...cards.values()].every(c=>scanYgoIdentitySimilarity(p,c.name)<.55))){
+  const first=[...new Set([...(p.trustedTitle||[]),...(p.titleNames||[]),...p.names.slice(0,2)])].slice(0,3);
+  const distinctive=first.flatMap(n=>n.split(/\s+/).filter(w=>scnorm(w).length>=6).sort((a,b)=>b.length-a.length).slice(0,2));
+  const terms=[...new Set([...first,...distinctive])].slice(0,5);
+  const search=async(terms,lang)=>scanBatch(terms.map(name=>async()=>add(await request(SCAN_YGO+'cardinfo.php?fname='+encodeURIComponent(name)+langQuery(lang)),lang)),3);
+  await search(terms,preferred);
+  if(!goodTitle()&&!currentMatch())await search(terms.slice(0,3),langs[1]);
  }
-
-
  let out=[];
  for(const c of cards.values()){
-  const similarity=scanYgoIdentitySimilarity(p,c.name);const namescore=similarity>=.95?7:similarity>=.75?4:similarity>=.55?2:0;const passMatch=(p.passcodes||[]).includes(String(c.id));
+  const similarity=scanYgoIdentitySimilarity(p,c.name),passMatch=(p.passcodes||[]).includes(String(c.id));
   let prints=[...(c.card_sets||[]),...[...sets.values()].filter(s=>String(s.id)===String(c.id))];
-  const confirmed=passMatch||similarity>=.85;const exact=prints.filter(s=>scanYgoPrintCode(p,s.set_code,confirmed));
-  if(exact.length)prints=exact;
-  else if(prints.length)prints=prints.slice(0,80);
-  if(!prints.length)prints=[{}];
+  const matched=prints.filter(s=>scanYgoPrintCode(p,s.set_code,!p.manual));
+  if(matched.length)prints=matched;else if(prints.length)prints=prints.slice(0,60);else prints=[{}];
   const seen=new Set();
-  for(const s of prints){const key=s.set_code+'/'+s.set_rarity;if(seen.has(key))continue;seen.add(key);const match=scanYgoPrintCode(p,s.set_code,confirmed),code=match?.number;out.push({game:'Yu-Gi-Oh!',name:c.name,number:code||s.set_code||'',readCode:match?.readCode,ocrCorrected:!!match?.corrected,set:s.set_name||'',rarity:s.set_rarity||'',text:c.desc||'',type:c.type||'',details:[c.race,c.attribute,c.level!=null?'Stufe/Rang '+c.level:'',c.atk!=null?'ATK '+c.atk:'',c.def!=null?'DEF '+c.def:''].filter(Boolean).join(' · '),catalogId:String(c.id),language:p.language||'Unbekannt',textLanguage:c.lang==='de'?'Deutsch':'Englisch',score:(code?22:0)+(passMatch?12:0)+Math.round(similarity*30)+namescore+scanLangBonus(p,c.lang),exact:!!code&&(p.numberOnly||passMatch||similarity>=.72),numberMatch:!!code,passMatch,similarity,source:'YGOPRODeck',edition:p.edition,release:'',variants:[],image:c.card_images?.[0]?.image_url_small||c.card_images?.[0]?.image_url||'',images:(c.card_images||[]).map(i=>i.image_url_small||i.image_url).filter(Boolean),})}
+  for(const s of prints){
+   const match=scanYgoPrintCode(p,s.set_code,!p.manual),code=match?.number,key=(code||s.set_code)+'/'+s.set_rarity;
+   if(seen.has(key))continue;seen.add(key);
+   out.push({game:'Yu-Gi-Oh!',name:c.name,number:code||s.set_code||'',readCode:match?.readCode,ocrCorrected:!!match?.corrected,ocrCost:match?.cost??99,set:s.set_name||'',rarity:s.set_rarity||'',text:c.desc||'',type:c.type||'',details:[c.race,c.attribute,c.level!=null?'Stufe/Rang '+c.level:'',c.atk!=null?'ATK '+c.atk:'',c.def!=null?'DEF '+c.def:''].filter(Boolean).join(' · '),catalogId:String(c.id),language:p.language||'Unbekannt',textLanguage:c.lang==='de'?'Deutsch':'Englisch',score:(code?40-12*(match.cost||0):0)+(passMatch?30:0)+Math.round(similarity*30)+scanLangBonus(p,c.lang),exact:!!code&&!match.corrected,numberMatch:!!code,passMatch,similarity,source:'YGOPRODeck',edition:p.edition,release:'',variants:[],image:c.card_images?.[0]?.image_url_small||c.card_images?.[0]?.image_url||'',images:(c.card_images||[]).map(i=>i.image_url_small||i.image_url).filter(Boolean)})
+  }
  }
- out.sort((a,b)=>b.score-a.score);out=out.filter(c=>c.numberMatch||c.passMatch||c.similarity>=.72).slice(0,100);
- if(out.some(c=>c.numberMatch&&c.set)){const setRows=await request(SCAN_YGO+'cardsets.php');if(Array.isArray(setRows)){for(const c of out){const row=setRows.find(x=>scnorm(x.set_name)===scnorm(c.set));c.release=row?.tcg_date||''}}}
+ out=out.filter(c=>c.numberMatch||c.passMatch||c.similarity>=.72).sort((a,b)=>b.score-a.score).slice(0,100);
+ if(out.some(c=>c.numberMatch&&c.set)){const rows=await getSets();if(Array.isArray(rows))for(const c of out)c.release=rows.find(x=>scnorm(x.set_name)===scnorm(c.set))?.tcg_date||''}
  if(!out.length&&errors.length)throw Error('Yu-Gi-Oh!-Datenbank nicht erreichbar');
- return out;
+ return out
 }
 function scanPokemonText(c){return [c.effect,c.description,...(c.abilities||[]).map(a=>[a.name,a.effect].filter(Boolean).join(': ')),...(c.attacks||[]).map(a=>[a.name,a.damage!=null?String(a.damage):'',a.effect].filter(Boolean).join(' · '))].filter(Boolean).join('\n\n')}
 async function scanPokemon(p,session){
@@ -352,12 +366,12 @@ function scanYgoArtEdge(c){
 // The same region displayed in the enlarged number preview, kept at source resolution.
 function scanYgoNumberCanvas(c,e){const t=document.createElement('canvas'),x=e?Math.max(.01,e.r-.35*e.aw):.43,y=e?Math.max(.01,e.y-.016):.60,w=e?Math.min(.99,e.r+.04)-x:.56,h=e?.y? .08:.19;t.width=Math.max(1,Math.round(c.width*w));t.height=Math.max(1,Math.round(c.height*h));t.getContext('2d').drawImage(c,c.width*x,c.height*y,c.width*w,c.height*h,0,0,t.width,t.height);return t}
 function scanYgoNumberLine(c,e,variant=0){
- const preview=scanYgoNumberCanvas(c,e),regions=[[.32,.215,.87,.45,1],[.29,.18,.91,.52,-1],[.24,.18,.99,.52,2]],p=regions[variant]||regions[0];
+ const preview=scanYgoNumberCanvas(c,e),regions=[[.25,.18,.92,.57,-2],[.24,.16,.96,.58,-1],[.20,.14,.99,.60,2]],p=regions[variant]||regions[0];
  const a=document.createElement('canvas');a.width=Math.max(1,Math.round(preview.width*(p[2]-p[0])));a.height=Math.max(1,Math.round(preview.height*(p[3]-p[1])));const ac=a.getContext('2d',{willReadFrequently:true});ac.drawImage(preview,Math.round(preview.width*p[0]),Math.round(preview.height*p[1]),a.width,a.height,0,0,a.width,a.height);
  const blur=document.createElement('canvas');blur.width=a.width;blur.height=a.height;const bc=blur.getContext('2d',{willReadFrequently:true});bc.filter='blur('+Math.max(3,Math.round(a.width/35))+'px)';bc.drawImage(a,0,0);
  const src=ac.getImageData(0,0,a.width,a.height),bg=bc.getImageData(0,0,a.width,a.height).data,gray=(d,j)=>p[4]>=0?d[j+p[4]]:d[j]*.299+d[j+1]*.587+d[j+2]*.114;
- for(let j=0;j<src.data.length;j+=4){const v=gray(src.data,j)<gray(bg,j)-10?0:255;src.data[j]=src.data[j+1]=src.data[j+2]=v}ac.putImageData(src,0,0);
- const t=document.createElement('canvas'),scale=Math.min(5,Math.max(2,Math.round(100/a.height)));t.width=a.width*scale+80;t.height=a.height*scale+80;const tc=t.getContext('2d');tc.fillStyle='#fff';tc.fillRect(0,0,t.width,t.height);tc.imageSmoothingQuality='high';tc.drawImage(a,40,40,a.width*scale,a.height*scale);return t
+ for(let j=0;j<src.data.length;j+=4){const v=p[4]===-2?gray(src.data,j):gray(src.data,j)<gray(bg,j)-10?0:255;src.data[j]=src.data[j+1]=src.data[j+2]=v}ac.putImageData(src,0,0);
+ const t=document.createElement('canvas'),scale=Math.min(5,Math.max(2,Math.round(100/a.height)));t.width=a.width*scale+80;t.height=a.height*scale+80;const tc=t.getContext('2d');tc.fillStyle='#fff';tc.fillRect(0,0,t.width,t.height);tc.imageSmoothingQuality='high';tc.drawImage(a,40,40,a.width*scale,a.height*scale);return p[4]===-2?scanContrast(t):t
 }
 function scanYgoTitleLine(c,e){
  if(!e)return scanTitleCrop(c,false);
@@ -446,36 +460,57 @@ function scanNumberGames(p,selection){
 function scanForGame(p,g){return g==='Yu-Gi-Oh!'?{...p,number:'',total:'',fractions:[]}:{...p,codes:[],passcodes:[]}}
 function scanPref(){try{const g=localStorage.getItem('tcg_master_scan_game');return ['Yu-Gi-Oh!','Pokémon','Auto'].includes(g)?g:'Yu-Gi-Oh!'}catch(e){return 'Yu-Gi-Oh!'}}
 // An eight-digit password identifies the card, not the physical printing.
-function scanYgoOcrVariants(code){
- const m=String(code).match(/^([A-Z0-9]{2,8})-((?:DE|EN|FR|IT|PT|SP|ES)[A-Z]?\d{2,4})$/);if(!m)return [];
- const table={S:['8','5'],B:['8'],8:['S','B'],Z:['2'],O:['0'],I:['1'],L:['1'],G:['6'],0:['O'],1:['I','L'],2:['Z'],5:['S'],6:['G']};
- let out=[];for(let i=m[1].length-1;i>=0;i--)for(const c of table[m[1][i]]||[])out.push(m[1].slice(0,i)+c+m[1].slice(i+1)+'-'+m[2]);
- return out.slice(0,6)
+// Keep the OCR language marker but compare the actual set prefix and serial independently.
+function scanYgoSplit(code){
+ const m=String(code||'').toUpperCase().replace(/\s/g,'').match(/^([A-Z0-9]{2,8})-(DE|EN|FR|IT|PT|SP|ES|JP|KR)([A-Z0-9]{2,5})$/);
+ return m?{prefix:m[1],lang:m[2],serial:m[3]}:null
+}
+function scanYgoOcrDistance(a,b,serial){
+ if(a===b)return 0;
+ if(!a||!b)return 5;
+ const groups=serial?['0OQU','1IL|','2Z','5S','6G','8B']:['0OQ','1IL','2Z','5S8B','6G'];
+ const sub=(x,y)=>x===y?0:groups.some(g=>g.includes(x)&&g.includes(y)) ? .22 : 1.35;
+ // Extra duplicated glyphs (e.g. U111 instead of 011) are a frequent OCR artifact.
+ const del=(x,i)=>(i>0&&x[i]===x[i-1]||i+1<x.length&&x[i]===x[i+1]) ? .36 : serial ? .86 : 1.3;
+ let row=[0];for(let j=1;j<=b.length;j++)row[j]=row[j-1]+del(b,j-1);
+ for(let i=1;i<=a.length;i++){const next=[row[0]+del(a,i-1)];for(let j=1;j<=b.length;j++)next[j]=Math.min(row[j]+del(a,i-1),next[j-1]+del(b,j-1),row[j-1]+sub(a[i-1],b[j-1]));row=next}
+ return row[b.length]
 }
 function scanYgoCodeMatches(read,db){
  const a=String(read||'').toUpperCase().replace(/\s/g,''),b=String(db||'').toUpperCase().replace(/\s/g,'');
  if(!a||!b)return false;if(a===b)return true;
- return /-(?:DE|EN|FR|IT|PT|SP|ES)[A-Z]?\d{2,4}$/.test(a)&&/-(?:DE|EN|FR|IT|PT|SP|ES)[A-Z]?\d{2,4}$/.test(b)&&scset(a)===scset(b);
+ return !!scanYgoSplit(a)&&!!scanYgoSplit(b)&&scset(a)===scset(b)
 }
 function scanYgoPrintCode(p,db,allowCorrection=false){
- const exact=p.codes.find(code=>scanYgoCodeMatches(code,db));if(exact)return {number:exact,readCode:exact};
+ const exact=p.codes.find(code=>scanYgoCodeMatches(code,db));if(exact)return {number:exact,readCode:exact,cost:0};
  if(!allowCorrection||p.manual)return null;
- const split=x=>String(x||'').toUpperCase().match(/^([A-Z0-9]{2,8})-(DE|EN|FR|IT|PT|SP|ES)([A-Z]?\d{2,4})$/);
- const b=split(db);if(!b)return null;
- const conf=x=>x.replace(/[O0]/g,'0').replace(/[I1L]/g,'1').replace(/[Z2]/g,'2').replace(/[S5B8]/g,'8').replace(/[G6]/g,'6');
- for(const code of p.codes){const a=split(code);if(!a||a[3]!==b[3]||a[1].length!==b[1].length)continue;const dif=[...a[1]].filter((x,i)=>x!==b[1][i]).length;if(dif===1&&conf(a[1])===conf(b[1]))return {number:b[1]+'-'+a[2]+b[3],readCode:code,corrected:true}}
- return null
+ const b=scanYgoSplit(db);if(!b)return null;let best=null;
+ for(const code of p.codes){
+  const a=scanYgoSplit(code);if(!a)continue;
+  const prefix=scanYgoOcrDistance(a.prefix,b.prefix,false),serial=scanYgoOcrDistance(a.serial,b.serial,true),cost=prefix+serial;
+  // Do not turn arbitrary digit differences into a match; only OCR-like changes.
+  if(prefix>.48||serial>.89||cost>1.10)continue;
+  const candidate={number:b.prefix+'-'+a.lang+b.serial,readCode:code,corrected:true,cost};
+  if(!best||candidate.cost<best.cost)best=candidate
+ }
+ return best
 }
 function scanYgoResolve(results,p){
- const exact=results.filter(c=>c.numberMatch&&c.number&&p.codes.some(code=>String(code).toUpperCase()===String(c.readCode||c.number).toUpperCase()));
- const groups=new Set(exact.map(c=>c.catalogId+'|'+c.number.toUpperCase()));
+ const matched=results.filter(c=>c.numberMatch&&c.number&&p.codes.some(code=>String(code).toUpperCase()===String(c.readCode||c.number).toUpperCase()));
  const passIds=new Set(results.filter(c=>c.passMatch).map(c=>c.catalogId));
- const bestIdentity=results.filter(c=>c.passMatch||(p.titleNames?.length&&scanSimilarity({...p,names:p.titleNames},c.name)>=.90)||(p.selfNames?.length&&scanSimilarity({...p,names:p.selfNames},c.name)>=.94)).sort((a,b)=>Number(b.passMatch)-Number(a.passMatch)||b.similarity-a.similarity||b.score-a.score)[0];
- if(groups.size!==1)return {choice:null,bestIdentity};
- const top=exact[0];
- if(!p.manual&&(passIds.size>0&&!passIds.has(top.catalogId)||!(top.passMatch||top.similarity>=.85||top.visualMatch>=.87||p.repeatedCodes?.includes(top.number))))return {choice:null,bestIdentity};
- if(p.manual&&p.names?.length&&bestIdentity&&bestIdentity.catalogId!==top.catalogId&&bestIdentity.similarity>=.92&&top.similarity<.55)return {choice:null,bestIdentity};
- return {choice:top,alternatives:exact,bestIdentity:top};
+ const bestIdentity=results.filter(c=>c.passMatch||(p.trustedTitle?.length&&scanSimilarity({...p,names:p.trustedTitle},c.name)>=.87)||(p.titleNames?.length&&scanSimilarity({...p,names:p.titleNames},c.name)>=.90)||(p.selfNames?.length&&scanSimilarity({...p,names:p.selfNames},c.name)>=.94)).sort((a,b)=>Number(b.passMatch)-Number(a.passMatch)||b.similarity-a.similarity||b.score-a.score)[0];
+ const pool=matched.filter(c=>!passIds.size||passIds.has(c.catalogId));
+ if(!pool.length)return {choice:null,bestIdentity};
+ const rank=c=>c.ocrCost-(c.passMatch?2:0)-(c.similarity>=.85 ? .75 : c.similarity>=.65 ? .20 : 0)-(c.visualMatch>=.87 ? .44 : 0);
+ const groups=[...new Map(pool.slice().sort((a,b)=>rank(b)-rank(a)).map(c=>[c.catalogId+'|'+c.number.toUpperCase(),c])).values()].sort((a,b)=>rank(a)-rank(b));
+ const top=groups[0],rival=groups[1],identity=top.passMatch||top.similarity>=.85||top.visualMatch>=.87;
+ if(bestIdentity&&bestIdentity.catalogId!==top.catalogId&&bestIdentity.similarity>=.90&&!top.passMatch)return {choice:null,bestIdentity};
+ if(rival&&rank(rival)-rank(top)<.24)return {choice:null,bestIdentity};
+ // A unique catalogue hit without independent identity is still a usable suggestion.
+ // It is explicitly unverified until the user compares the reference and presses Hinzufügen.
+ const alternatives=pool.filter(c=>c.catalogId===top.catalogId&&c.number===top.number);
+ for(const c of alternatives)c.provisional=!identity&&!p.manual;
+ return {choice:top,alternatives,bestIdentity:top}
 }
 // Remove a uniform background only when all four corners agree; retain the full photo for display.
 function scanTrimCard(c){
@@ -496,9 +531,9 @@ async function scanYgoFastAnalyze(s,canvas,w,protective){
  const lookup=async(p)=>{if(!scanActive(s))return;scanApplyParsed(s,p);if(p.codes.length||p.passcodes.length||p.names.length)await scanLookup(s,p,true)};
  const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789- |';
  scanMsg(s,'Vergrößerte Setnummer wird als einzelne Zeile gelesen …');let lineText='';
- if(edge){for(let i=0;i<2;i++){const raw=await read(scanYgoNumberLine(canvas,edge,i),'7',chars);if(!scanActive(s))return;lineText+=raw+'\n';if(scanParse(lineText).codes.length)break}}
+ if(edge){for(let i=0;i<2;i++){const raw=await read(scanYgoNumberLine(canvas,edge,i),'7',chars);if(!scanActive(s))return;lineText+=raw+'\n';if(i===0&&scanParse(raw).codes.some(code=>/-(?:DE|EN|FR|IT|PT|SP|ES)\d{3}$/.test(code)))break}}
  let p=scanParse(lineText);p.names=[];p.numberOnly=true;
- if(p.codes.length&&edge){const title=await read(scanYgoTitleLine(canvas,edge),'7');if(!scanActive(s))return;const parsedTitle=scanParse(title,title);p=scanMergeParsed(p,parsedTitle);p.trustedTitle=parsedTitle.titleNames||[];p.numberOnly=false;if(p.names.length){await lookup(p);if(!scanActive(s)||s.selected)return}}
+ if(p.codes.length&&edge){const title=await read(scanYgoTitleLine(canvas,edge),'7');if(!scanActive(s))return;const parsedTitle=scanParse(title,title);p=scanMergeParsed(p,parsedTitle);p.trustedTitle=parsedTitle.titleNames||[];p.numberOnly=!p.names.length;await lookup(p);if(!scanActive(s)||s.selected)return}
  scanMsg(s,'Setnummer und Kartencode werden zusätzlich geprüft …');const focused=await read(scanYgoFocusSheet(canvas,false,edge),edge?'11':'6',chars);if(!scanActive(s))return;
  const initialTitle=p.titleNames||[],initialNames=p.names||[];p=scanMergeParsed(p,scanParse(focused));p.names=initialNames;p.titleNames=initialTitle;p.numberOnly=!initialNames.length;
  if(p.codes.length&&p.passcodes.length){await lookup(p);if(!scanActive(s)||s.selected)return}
@@ -586,7 +621,7 @@ async function scanLookup(s,p,keepBusy=false){
    const resolved=scanYgoResolve(s.candidates,p);
    if(!resolved.choice){scanUnresolved(s,p,resolved.bestIdentity);scanMsg(s,'Karte oder Setnummer nicht sicher bestätigt. Bitte Setnummer prüfen.');return}
    s.candidates=resolved.alternatives;document.getElementById('scNumber').value=resolved.choice.number;document.getElementById('scName').value=resolved.choice.name;
-   scanChoose(s,0);scanMsg(s,'Yu-Gi-Oh! · Setnummer bestätigt: '+resolved.choice.number+(resolved.choice.ocrCorrected?' (OCR: '+resolved.choice.readCode+')':'')+(s.candidates.length>1?' · Rarität bitte prüfen.':''));return
+   scanChoose(s,0);scanMsg(s,'Yu-Gi-Oh! · '+(resolved.choice.provisional?'Datenbankvorschlag – bitte Bild und Setnummer vergleichen: ':'Setnummer abgeglichen: ')+resolved.choice.number+(resolved.choice.ocrCorrected?' (OCR: '+resolved.choice.readCode+')':'')+(s.candidates.length>1?' · Rarität bitte prüfen.':''));return
   }
   const top=s.candidates[0];
   const rivals=s.candidates.filter(x=>x.score>=top.score-2);
@@ -598,7 +633,7 @@ async function scanRetryNumber(s){
  if(!scanActive(s)||s.busy||!s.canvas||scanOCRBusy)return;scanBusy(s,true);scanOCRBusy=true;
  try{const w=await scanGetWorker(),c=scanTrimCard(s.canvas),e=scanYgoArtEdge(c);if(!scanActive(s))return;let p=s.parsed||scanParse(''),text='';
  scanMsg(s,'Nur die Setnummer wird erneut gelesen …');
- for(const i of [1,2,0]){await w.setParameters({tessedit_pageseg_mode:'7',tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789- |'});let result;try{result=await w.recognize(scanYgoNumberLine(c,e,i))}finally{await w.setParameters({tessedit_pageseg_mode:'11',tessedit_char_whitelist:''})}if(!scanActive(s))return;text+=result.data.text+'\n';if(scanParse(text).codes.length)break}
+ for(const i of [1,2,0]){await w.setParameters({tessedit_pageseg_mode:'7',tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789- |'});let result;try{result=await w.recognize(scanYgoNumberLine(c,e,i))}finally{await w.setParameters({tessedit_pageseg_mode:'11',tessedit_char_whitelist:''})}if(!scanActive(s))return;text+=result.data.text+'\n';if(scanParse(result.data.text).codes.some(code=>/-(?:DE|EN|FR|IT|PT|SP|ES)\d{3}$/.test(code)))break}
  const n=scanParse(text);if(!n.codes.length){scanMsg(s,'Setnummer nicht sicher gelesen. Bitte Nummer eingeben oder neue Aufnahme wählen.');return}
  const names=p.names,title=p.titleNames,trusted=p.trustedTitle,self=p.selfNames;p=scanMergeParsed(p,n);p.names=names;p.titleNames=title;p.trustedTitle=trusted;p.selfNames=self;p.numberOnly=false;scanApplyParsed(s,p);await scanLookup(s,p,true)
  }catch(err){scanMsg(s,'Nummernprüfung nicht möglich. Bitte Nummer eingeben.') }finally{scanOCRBusy=false;scanBusy(s,false)}
@@ -606,8 +641,11 @@ async function scanRetryNumber(s){
 function scanUnresolved(s,p,c){
  s.selected=null;const r=document.getElementById('scResult');const codes=[...new Set(p.codes||[])];const best=c&&p.trustedTitle?.length&&scanSimilarity({...p,names:p.trustedTitle},c.name)>=.94?c:null;
  const possibilities=[...new Set(s.candidates.filter(x=>x.catalogId===best?.catalogId&&x.number).map(x=>x.number))].slice(0,30);const zoom=s.canvas?scanNumberPreview(s.canvas):'';
- r.innerHTML='<section class="sc-result"><p class="notice">Setnummer nicht sicher erkannt – keine Ausgabe automatisch ausgewählt.</p><h3>'+esc(best?.name||'Karte noch nicht sicher erkannt')+'</h3>'+(s.photo?'<div class="sc-info"><img alt="Dein Scan" src="'+esc(s.photo)+'"><div>Dein Foto<br>Bitte vergleiche die Setnummer rechts unter dem Kartenbild.</div></div>':(best?.image?'<div class="sc-info"><img alt="Kartenreferenz (nicht die Ausgabe)" src="'+esc(best.image)+'"></div>':''))+(zoom?'<p class="muted">Vergrößerter Nummernbereich</p><img alt="Vergrößerter Setnummernbereich" src="'+esc(zoom)+'" style="width:100%;border-radius:8px">':'')+'<p>Gelesene Setnummer: '+esc(codes.join(' / ')||'nicht lesbar')+'</p><p>Kartencode: '+esc((p.passcodes||[]).join(' / ')||'nicht lesbar')+'</p><div class="field"><label for="scCheckNumber">Exakte Setnummer deiner Karte</label><input id="scCheckNumber" placeholder="z. B. ABCD-EN001" value="'+esc(codes.length===1?codes[0]:'')+'" autocapitalize="characters"></div><div class="toolbar"><button class="primary" type="button" id="scVerifyNumber">Setnummer prüfen</button>'+(s.canvas?'<button type="button" id="scRetryLine">Nur Nummer erneut lesen</button>':'')+'<button type="button" id="scRescan">Erneut scannen</button></div><p class="muted">Hinzufügen ist erst möglich, wenn die Ausgabe abgeglichen wurde. Der achtstellige Kartencode allein reicht dafür nicht.</p>'+(possibilities.length?'<details><summary>Bekannte Setnummern der Karte</summary><p>'+esc(possibilities.join(' · '))+'</p></details>':'')+'</section>';
- document.getElementById('scMatches').textContent='';document.getElementById('scName').value=best?.name||'';
+ r.innerHTML='<section class="sc-result"><p class="notice">Setnummer nicht sicher erkannt – keine Ausgabe automatisch ausgewählt.</p><h3>'+esc(best?.name||'Karte noch nicht sicher erkannt')+'</h3>'+(s.photo?'<div class="sc-info"><img alt="Dein Scan" src="'+esc(s.photo)+'"><div>Dein Foto<br>Bitte vergleiche die Setnummer rechts unter dem Kartenbild.</div></div>':(best?.image?'<div class="sc-info"><img alt="Kartenreferenz (nicht die Ausgabe)" src="'+esc(best.image)+'"></div>':''))+(zoom?'<p class="muted">Vergrößerter Nummernbereich</p><img alt="Vergrößerter Setnummernbereich" src="'+esc(zoom)+'" style="width:100%;border-radius:8px">':'')+'<p>Gelesene Setnummer: '+esc(codes.join(' / ')||'nicht lesbar')+'</p><p>Kartencode: '+esc((p.passcodes||[]).join(' / ')||'nicht lesbar')+'</p><div class="field"><label for="scCheckNumber">Exakte Setnummer deiner Karte</label><input id="scCheckNumber" placeholder="z. B. ABCD-EN001" value="'+esc(codes.length===1?codes[0]:'')+'" autocapitalize="characters"></div><div class="toolbar"><button class="primary" type="button" id="scVerifyNumber">Setnummer prüfen</button>'+(s.canvas?'<button type="button" id="scRetryLine">Nur Nummer erneut lesen</button>':'')+'<button type="button" id="scRescan">Erneut scannen</button></div><p class="muted">Wähle einen passenden Datenbankvorschlag oder prüfe die Setnummer. Der achtstellige Kartencode allein reicht nicht für die Ausgabe.</p>'+(possibilities.length?'<details><summary>Bekannte Setnummern der Karte</summary><p>'+esc(possibilities.join(' · '))+'</p></details>':'')+'</section>';
+ const suggestions=[...new Map(s.candidates.filter(x=>x.numberMatch).map(x=>[x.catalogId+'|'+x.number,x])).values()].slice(0,5);
+ const matches=document.getElementById('scMatches');matches.innerHTML=suggestions.length?'<h3>Mögliche Kartenausgaben – bitte vergleichen</h3>'+suggestions.map((x,i)=>'<button type="button" class="sc-match" data-i="'+i+'">'+(x.image?'<img loading="lazy" src="'+esc(x.image)+'" alt="" style="width:48px;height:auto">':'')+'<span><b>'+esc(x.name)+'</b><br>'+esc(x.number+' · '+x.rarity)+'</span></button>').join(''):'';
+ matches.querySelectorAll('button[data-i]').forEach(btn=>btn.onclick=()=>{if(s.busy)return;const x=suggestions[+btn.dataset.i];s.candidates=s.candidates.filter(c=>c.numberMatch&&c.catalogId===x.catalogId&&c.number===x.number);for(const c of s.candidates)c.provisional=true;scanChoose(s,0)});
+ document.getElementById('scName').value=best?.name||'';
  document.getElementById('scVerifyNumber').onclick=()=>{if(s.busy)return;const value=document.getElementById('scCheckNumber').value.trim().toUpperCase();const parsed=scanParse(value);if(parsed.codes.length!==1){scanMsg(s,'Bitte vollständige Setnummer mit Setkürzel eingeben.');return}document.getElementById('scNumber').value=parsed.codes[0];document.getElementById('scName').value=best?.name||'';document.getElementById('scSearch').click()};
  document.getElementById('scRescan').onclick=()=>scanAgain(s);const retry=document.getElementById('scRetryLine');if(retry)retry.onclick=()=>scanRetryNumber(s);scanBusy(s,s.busy);r.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
@@ -619,7 +657,7 @@ function scanChoose(s,i){
  const c=s.candidates[i];if(!c||!scanActive(s))return;s.selected=c;
  const variants=[...new Set(c.variants||[])];
  const r=document.getElementById('scResult');
- r.innerHTML='<section class="sc-result"><p class="muted">'+esc((c.game==='Yu-Gi-Oh!'&&c.numberMatch?(c.ocrCorrected?'Setnummer korrigiert und abgeglichen':'Setnummer abgeglichen'):i===0?'Bester Kartenvorschlag':'Ausgewählte Alternative')+' · '+c.game)+'</p><h3>'+esc(c.name)+'</h3><div class="sc-info">'+(s.photo?'<img alt="Dein Kartenfoto" src="'+esc(s.photo)+'">':c.image?'<img alt="Referenzbild (kann andere Ausgabe zeigen)" src="'+esc(c.image)+'">':'')+'<div><b>'+esc(c.set||'Set nicht bekannt')+'</b><p>'+esc(c.number||'Nummer nicht bekannt')+' · '+esc(c.rarity||'Rarität unbekannt')+'</p><p>Sprache: '+esc(c.language||'Unbekannt')+'</p><p>'+esc(c.type||'')+' '+esc(c.details||'')+'</p><p>'+esc(c.release?'Set-Veröffentlichung: '+c.release:'Veröffentlichung unbekannt')+'</p><small>Quelle: '+esc(c.source)+' · Text: '+esc(c.textLanguage)+'</small></div></div><div class="toolbar"><button class="primary" type="submit" form="scSaveForm" id="scQuickAdd">Hinzufügen</button><button type="button" id="scRescan">Erneut scannen</button></div><p class="muted">Mit Hinzufügen bestätigst du den Vorschlag. Bitte Nummer, Sprache und Rarität prüfen; Zustand und Auflage sind bei Bedarf bearbeitbar.</p><details><summary>Kartentext / Effekte</summary><p class="sc-text">'+esc(c.text||s.parsed?.text||'Nicht verfügbar')+'</p></details><form id="scSaveForm"><details><summary>Angaben / Rarität / Stückzahl bearbeiten</summary><div class="form-grid"><div class="field"><label>Erscheinungsset</label><input name="set" value="'+esc(c.set||'')+'" placeholder="Unbekannt"></div><div class="field"><label>Kartennummer</label><input name="number" value="'+esc(c.number||'')+'"></div><div class="field"><label>Sprache deiner Karte</label><select name="language">'+['Unbekannt','Deutsch','Englisch','Französisch','Italienisch','Spanisch','Portugiesisch','Japanisch','Andere'].map(l=>'<option '+(c.language===l?'selected':'')+'>'+l+'</option>').join('')+'</select></div><div class="field"><label>Rarität</label><input name="rarity" value="'+esc(c.rarity)+'" placeholder="Unbekannt"></div><div class="field"><label>Ausführung</label><select name="variant">'+['Unbekannt',...new Set([...variants,'Normal','Holo','Reverse Holo','Andere'])].map(v=>'<option>'+esc(v)+'</option>').join('')+'</select></div><div class="field"><label>Auflage</label><select name="edition"><option>Unbekannt</option><option '+(c.edition==='1. Auflage'?'selected':'')+'>1. Auflage</option><option>Unlimited</option><option>Andere</option></select></div><div class="field"><label>Stückzahl</label><input name="qty" type="number" min="1" max="9999" step="1" value="1" required></div><div class="field"><label>Kaufpreis je Karte (€)</label><input name="price" type="number" min="0" step="0.01" placeholder="Optional"></div><div class="field"><label>Zustand</label><select name="condition"><option>Unbekannt</option><option>Near Mint</option><option>Excellent</option><option>Good</option><option>Played</option><option>Poor</option></select></div></div><label class="sc-check"><input name="photo" type="checkbox" '+(s.photo&&!c.image?'checked':'')+'> Kleines eigenes Kartenfoto speichern (benötigt Speicherplatz)</label><label class="sc-check"><input name="separate" type="checkbox"> Trotz Übereinstimmung separat speichern</label><p class="muted">Identische Karten erhöhen automatisch die Stückzahl. Bei unbekanntem Zustand, Auflage oder Ausführung Unterschiede bitte prüfen.</p></details><div id="scDupPreview" class="notice" role="status" hidden></div></form></section>';
+ r.innerHTML='<section class="sc-result"><p class="muted">'+esc((c.game==='Yu-Gi-Oh!'&&c.numberMatch?(c.provisional?'Katalogvorschlag – bitte bestätigen':c.ocrCorrected?'Setnummer korrigiert und abgeglichen':'Setnummer abgeglichen'):i===0?'Bester Kartenvorschlag':'Ausgewählte Alternative')+' · '+c.game)+'</p><h3>'+esc(c.name)+'</h3><div class="sc-info">'+(s.photo?'<div style="display:flex;gap:6px;align-items:flex-start"><img alt="Dein Kartenfoto" src="'+esc(s.photo)+'">'+(c.image?'<img alt="Datenbankreferenz" src="'+esc(c.image)+'" style="width:75px;max-width:45%;height:auto">':'')+'</div>':c.image?'<img alt="Referenzbild (kann andere Ausgabe zeigen)" src="'+esc(c.image)+'">':'')+'<div><b>'+esc(c.set||'Set nicht bekannt')+'</b><p>'+esc(c.number||'Nummer nicht bekannt')+' · '+esc(c.rarity||'Rarität unbekannt')+'</p><p>Sprache: '+esc(c.language||'Unbekannt')+'</p><p>'+esc(c.type||'')+' '+esc(c.details||'')+'</p><p>'+esc(c.release?'Set-Veröffentlichung: '+c.release:'Veröffentlichung unbekannt')+'</p><small>Quelle: '+esc(c.source)+' · Text: '+esc(c.textLanguage)+'</small></div></div><div class="toolbar"><button class="primary" type="submit" form="scSaveForm" id="scQuickAdd">Hinzufügen</button><button type="button" id="scRescan">Erneut scannen</button></div><p class="muted">Mit Hinzufügen bestätigst du den Vorschlag. Bitte Datenbankbild, Nummer, Sprache und Rarität prüfen; Zustand und Auflage sind bei Bedarf bearbeitbar.</p><details><summary>Kartentext / Effekte</summary><p class="sc-text">'+esc(c.text||s.parsed?.text||'Nicht verfügbar')+'</p></details><form id="scSaveForm"><details><summary>Angaben / Rarität / Stückzahl bearbeiten</summary><div class="form-grid"><div class="field"><label>Erscheinungsset</label><input name="set" value="'+esc(c.set||'')+'" placeholder="Unbekannt"></div><div class="field"><label>Kartennummer</label><input name="number" value="'+esc(c.number||'')+'"></div><div class="field"><label>Sprache deiner Karte</label><select name="language">'+['Unbekannt','Deutsch','Englisch','Französisch','Italienisch','Spanisch','Portugiesisch','Japanisch','Andere'].map(l=>'<option '+(c.language===l?'selected':'')+'>'+l+'</option>').join('')+'</select></div><div class="field"><label>Rarität</label><input name="rarity" value="'+esc(c.rarity)+'" placeholder="Unbekannt"></div><div class="field"><label>Ausführung</label><select name="variant">'+['Unbekannt',...new Set([...variants,'Normal','Holo','Reverse Holo','Andere'])].map(v=>'<option>'+esc(v)+'</option>').join('')+'</select></div><div class="field"><label>Auflage</label><select name="edition"><option>Unbekannt</option><option '+(c.edition==='1. Auflage'?'selected':'')+'>1. Auflage</option><option>Unlimited</option><option>Andere</option></select></div><div class="field"><label>Stückzahl</label><input name="qty" type="number" min="1" max="9999" step="1" value="1" required></div><div class="field"><label>Kaufpreis je Karte (€)</label><input name="price" type="number" min="0" step="0.01" placeholder="Optional"></div><div class="field"><label>Zustand</label><select name="condition"><option>Unbekannt</option><option>Near Mint</option><option>Excellent</option><option>Good</option><option>Played</option><option>Poor</option></select></div></div><label class="sc-check"><input name="photo" type="checkbox" '+(s.photo&&!c.image?'checked':'')+'> Kleines eigenes Kartenfoto speichern (benötigt Speicherplatz)</label><label class="sc-check"><input name="separate" type="checkbox"> Trotz Übereinstimmung separat speichern</label><p class="muted">Identische Karten erhöhen automatisch die Stückzahl. Bei unbekanntem Zustand, Auflage oder Ausführung Unterschiede bitte prüfen.</p></details><div id="scDupPreview" class="notice" role="status" hidden></div></form></section>';
  const form=r.querySelector('form');const preview=()=>{const f=new FormData(form),probe={id:'preview',game:c.game,name:c.name,number:f.get('number'),set:f.get('set'),rarity:f.get('rarity'),language:f.get('language'),condition:f.get('condition'),edition:f.get('edition'),variant:f.get('variant'),catalogId:c.catalogId,qty:Number(f.get('qty'))};const existing=!f.has('separate')&&profile().cards.find(x=>dupCompatible(x,probe)),box=r.querySelector('#scDupPreview');box.hidden=!existing;if(existing)box.textContent='Bereits vorhanden: '+existing.qty+' + '+probe.qty+' = '+(Number(existing.qty)+probe.qty)+' Stück. Unbekannte Merkmale vor dem Speichern kontrollieren.'};form.addEventListener('input',preview);form.addEventListener('change',preview);preview();form.onsubmit=e=>{e.preventDefault();scanSave(s,new FormData(e.target))};
  document.getElementById('scRescan').onclick=()=>scanAgain(s);scanShowMatches(s);scanBusy(s,s.busy);r.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
@@ -641,7 +679,7 @@ function scanAgain(s){
  document.getElementById('scPreview').hidden=true;scanCamera(s);
 }
 function scannerModal(){
- scanDispose();openModal('Smart Scanner 12.0 · RC15',`<div id="smartScanner"><p class="muted">Karte formatfüllend ins Rechteck halten. Der Scanner liest zuerst die Kartennummer, sucht die Ausgabe und übernimmt automatisch das Kartenbild. Bei Schutzfolien Nummer ohne Spiegelungen halten.</p><div class="field"><label>Kartenspiel – nur dieses Spiel wird durchsucht</label><select id="scGame"><option>Yu-Gi-Oh!</option><option>Pokémon</option><option>Auto</option></select></div><div class="toolbar"><button class="primary" id="scOpen">Kamera öffnen</button><button id="scCapture" type="button">Foto jetzt</button></div><label class="sc-check"><input id="scAuto" type="checkbox" checked> Automatisch bei ruhigem Bild fotografieren</label><label class="sc-check"><input id="scSleeve" type="checkbox" checked> Schutzfolien-Modus (lokaler Kontrast gegen ungleichmäßige Beleuchtung)</label><div class="sc-camera"><video id="scVideo" autoplay playsinline muted hidden></video><div id="scAim" hidden></div><img id="scPreview" alt="Dein Kartenfoto" hidden></div><div class="field"><label>Alternativ: Foto aufnehmen / auswählen</label><input id="scFile" type="file" accept="image/*" capture="environment"></div><div id="scResolution" class="muted" aria-live="polite"></div><div id="scStatus" class="notice" role="status">Bereit zum Scannen.</div><div id="scDiagnostics" class="muted" aria-live="polite"></div><div class="form-grid"><div class="field"><label>Sprache für Suche</label><select id="scLang"><option>Auto</option><option>Deutsch</option><option>Englisch</option></select></div><div class="field wide"><label>Kartenname (kann korrigiert werden)</label><input id="scName" placeholder="Wird automatisch ermittelt"></div><div class="field wide"><label>Set-/Kartennummer (kann korrigiert werden)</label><input id="scNumber" placeholder="Wird automatisch ermittelt"></div></div><div class="toolbar"><button id="scSearch">Erneut suchen</button><button id="scManual">Ohne Datenbanktreffer erfassen</button></div><details><summary>Erkannter Fototext</summary><textarea id="scText" rows="5"></textarea></details><div id="scResult"></div><div id="scMatches"></div><p class="muted">OCR + Datenbankabgleich; Bildvergleich sofern Datenbankbilder technisch verfügbar sind. Schutzfolien-Kontrast kann Spiegelungen mindern, aber verdeckte Schrift nicht wiederherstellen. Keine sichere optische Folien-/Raritätsprüfung. Neu veröffentlichte Karten können fehlen. Preise werden nicht aus einem Foto ermittelt.</p></div>`);
+ scanDispose();openModal('Smart Scanner 13.0 · RC16',`<div id="smartScanner"><p class="muted">Karte formatfüllend ins Rechteck halten. Der Scanner liest zuerst die Kartennummer, sucht die Ausgabe und übernimmt automatisch das Kartenbild. Bei Schutzfolien Nummer ohne Spiegelungen halten.</p><div class="field"><label>Kartenspiel – nur dieses Spiel wird durchsucht</label><select id="scGame"><option>Yu-Gi-Oh!</option><option>Pokémon</option><option>Auto</option></select></div><div class="toolbar"><button class="primary" id="scOpen">Kamera öffnen</button><button id="scCapture" type="button">Foto jetzt</button></div><label class="sc-check"><input id="scAuto" type="checkbox" checked> Automatisch bei ruhigem Bild fotografieren</label><label class="sc-check"><input id="scSleeve" type="checkbox" checked> Schutzfolien-Modus (lokaler Kontrast gegen ungleichmäßige Beleuchtung)</label><div class="sc-camera"><video id="scVideo" autoplay playsinline muted hidden></video><div id="scAim" hidden></div><img id="scPreview" alt="Dein Kartenfoto" hidden></div><div class="field"><label>Alternativ: Foto aufnehmen / auswählen</label><input id="scFile" type="file" accept="image/*" capture="environment"></div><div id="scResolution" class="muted" aria-live="polite"></div><div id="scStatus" class="notice" role="status">Bereit zum Scannen.</div><div id="scDiagnostics" class="muted" aria-live="polite"></div><div class="form-grid"><div class="field"><label>Sprache für Suche</label><select id="scLang"><option>Auto</option><option>Deutsch</option><option>Englisch</option></select></div><div class="field wide"><label>Kartenname (kann korrigiert werden)</label><input id="scName" placeholder="Wird automatisch ermittelt"></div><div class="field wide"><label>Set-/Kartennummer (kann korrigiert werden)</label><input id="scNumber" placeholder="Wird automatisch ermittelt"></div></div><div class="toolbar"><button id="scSearch">Erneut suchen</button><button id="scManual">Ohne Datenbanktreffer erfassen</button></div><details><summary>Erkannter Fototext</summary><textarea id="scText" rows="5"></textarea></details><div id="scResult"></div><div id="scMatches"></div><p class="muted">OCR + Datenbankabgleich; Bildvergleich sofern Datenbankbilder technisch verfügbar sind. Schutzfolien-Kontrast kann Spiegelungen mindern, aber verdeckte Schrift nicht wiederherstellen. Keine sichere optische Folien-/Raritätsprüfung. Neu veröffentlichte Karten können fehlen. Preise werden nicht aus einem Foto ermittelt.</p></div>`);
  const s={profileId:profile().id,stream:null,timer:null,busy:false,count:0,parsed:null,photo:'',candidates:[]};scanSession=s;
  const gameSelect=document.getElementById('scGame');gameSelect.value=scanPref();gameSelect.onchange=()=>{try{localStorage.setItem('tcg_master_scan_game',gameSelect.value)}catch(e){}s.detectedGame=null;s.selected=null;s.candidates=[];document.getElementById('scResult').textContent='';document.getElementById('scMatches').textContent='';scanMsg(s,'Spiel gewählt: '+gameSelect.value+'. Jetzt scannen oder erneut suchen.')};
  scanGetWorker().catch(()=>{});
