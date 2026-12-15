@@ -24,7 +24,7 @@ label{display:block;color:#b9c5d7;font-size:13px;margin:0 0 6px}.field{margin-bo
 
 .menu-heading{display:flex;justify-content:space-between;align-items:center;margin:8px 0 10px;color:#dce8f8}.menu-heading span{font-size:12px;color:#9eb3ce}.nav{grid-template-columns:repeat(3,minmax(0,1fr));padding:0;background:none;border:0;gap:12px;overflow:visible}.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:110px;padding:12px 5px;background:linear-gradient(145deg,#263a52,#1b293e);border:1px solid #40536d;border-radius:17px;color:#f2f6ff;text-align:center;white-space:normal;overflow-wrap:anywhere}.nav button.active{background:#30445e;border:2px solid var(--tile);box-shadow:inset 0 0 18px #ffffff08}.tile-icon{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:#111e30;color:var(--tile);font-size:28px;line-height:1}.tile-title{font-size:14px;font-weight:750}.tile-desc{font-size:11px;color:#c0cde0;font-weight:400}.nav button:focus-visible{outline:3px solid var(--tile)}@media(min-width:1000px){.nav{grid-template-columns:repeat(3,minmax(0,1fr))}.nav button{min-height:95px;display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;text-align:left;justify-items:start;column-gap:12px;padding:14px}.tile-icon{grid-row:1/3}.tile-title{align-self:end}.tile-desc{align-self:start}}@media(max-width:480px){.nav{gap:7px}.nav button{min-height:100px;padding:8px 3px}.tile-title{font-size:12px}.tile-desc{font-size:10px}.tile-icon{width:34px;height:34px;font-size:24px}}
 </style><style>
-#smartScanner{display:grid;gap:12px}#smartScanner h3{margin:8px 0}#smartScanner .field{margin:0}.sc-camera{position:relative;width:min(100%,340px);margin:auto;overflow:hidden;border-radius:14px;background:#101827}.sc-camera video{display:block;width:100%;aspect-ratio:5/7;object-fit:cover}.sc-camera [hidden]{display:none!important}.sc-camera img{display:block;max-height:300px;max-width:100%;margin:auto;object-fit:contain}#scAim{position:absolute;inset:5.5%;border:2px solid #79e4d3;border-radius:12px;box-shadow:0 0 0 100px #0005;pointer-events:none}.sc-check{display:flex;align-items:flex-start;gap:8px;line-height:1.4}.sc-check input{width:auto;min-width:16px;flex-shrink:0;margin:3px 0}.sc-match{display:flex;flex-direction:column;text-align:left;width:100%;margin:7px 0;gap:4px;overflow-wrap:anywhere}.sc-match span{color:var(--muted);font-size:12px}.sc-result{margin-top:8px;padding:14px;border:1px solid #79e4d3;border-radius:14px;background:#1a293d}.sc-info{display:flex;align-items:flex-start;gap:12px}.sc-info div{min-width:0;overflow-wrap:anywhere}.sc-info img{max-width:100px;max-height:150px;object-fit:contain}.sc-info p{margin:5px 0}.sc-text{white-space:pre-wrap;overflow-wrap:anywhere}#smartScanner details{margin:10px 0}#smartScanner summary{cursor:pointer;color:#abddd4}#smartScanner button{min-height:44px}
+#smartScanner{display:grid;gap:12px}#smartScanner h3{margin:8px 0}#smartScanner .field{margin:0}.sc-camera{position:relative;width:min(100%,340px);margin:auto;overflow:hidden;border-radius:14px;background:#101827}.sc-camera video{display:block;width:100%;aspect-ratio:5/7;object-fit:cover}.sc-camera [hidden]{display:none!important}.sc-camera img{display:block;max-height:450px;max-width:100%;margin:auto;object-fit:contain}#scAim{position:absolute;inset:5.5%;border:2px solid #79e4d3;border-radius:12px;box-shadow:0 0 0 100px #0005;pointer-events:none}.sc-check{display:flex;align-items:flex-start;gap:8px;line-height:1.4}.sc-check input{width:auto;min-width:16px;flex-shrink:0;margin:3px 0}.sc-match{display:flex;flex-direction:column;text-align:left;width:100%;margin:7px 0;gap:4px;overflow-wrap:anywhere}.sc-match span{color:var(--muted);font-size:12px}.sc-result{margin-top:8px;padding:14px;border:1px solid #79e4d3;border-radius:14px;background:#1a293d}.sc-info{display:flex;align-items:flex-start;gap:12px}.sc-info div{min-width:0;overflow-wrap:anywhere}.sc-info img{max-width:100px;max-height:150px;object-fit:contain}.sc-info p{margin:5px 0}.sc-text{white-space:pre-wrap;overflow-wrap:anywhere}#smartScanner details{margin:10px 0}#smartScanner summary{cursor:pointer;color:#abddd4}#smartScanner button{min-height:44px}
 </style></head>
 <body>
 <div class="app">
@@ -32,9 +32,9 @@ label{display:block;color:#b9c5d7;font-size:13px;margin:0 0 6px}.field{margin-bo
  <div class="brand"><div class="logo">T</div><div><h1>TCG MASTER</h1><small>Deine Karten. Deine Decks. Deine Sammlung.</small></div></div>
  <div class="top-actions"><select id="profileSelect" class="profile-select" aria-label="Sammlungsprofil"></select><button class="small" id="profileManage">Profile</button></div>
 </header>
-<div class="menu-heading"><strong>Hauptmenü</strong><span>RC4 · Scanner</span></div><nav class="nav" id="nav" aria-label="Hauptmenü"><button type="button" data-page="dashboard" style="--tile:#79e4d3" class="active" aria-current="page"><span class="tile-icon" aria-hidden="true">⌂</span><span class="tile-title">Übersicht</span><span class="tile-desc">Dein Startpunkt</span></button><button type="button" data-page="collection" style="--tile:#91caff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">▤</span><span class="tile-title">Sammlung</span><span class="tile-desc">Karten & Scanner</span></button><button type="button" data-page="market" style="--tile:#ffd180" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">★</span><span class="tile-title">Premium-Binder</span><span class="tile-desc">Deine Top-Karten</span></button><button type="button" data-page="decks" style="--tile:#b8a5ff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">▣</span><span class="tile-title">Deck-Builder</span><span class="tile-desc">Decks erstellen</span></button><button type="button" data-page="simulator" style="--tile:#79e4d3" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">◉</span><span class="tile-title">Simulation</span><span class="tile-desc">Starthände testen</span></button><button type="button" data-page="smart" style="--tile:#ff9fb8" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">♡</span><span class="tile-title">Wünsche & Markt</span><span class="tile-desc">Preise & Radar</span></button><button type="button" data-page="tournament" style="--tile:#ffd180" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">♜</span><span class="tile-title">Turnier & Training</span><span class="tile-desc">Matches & Training</span></button><button type="button" data-page="advanced" style="--tile:#b8a5ff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">⚗</span><span class="tile-title">Decklabor</span><span class="tile-desc">Decks optimieren</span></button><button type="button" data-page="backup" style="--tile:#91caff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">⚙</span><span class="tile-title">Daten & Backup</span><span class="tile-desc">Sichern & importieren</span></button></nav>
+<div class="menu-heading"><strong>Hauptmenü</strong><span>RC5 · HD-Scanner</span></div><nav class="nav" id="nav" aria-label="Hauptmenü"><button type="button" data-page="dashboard" style="--tile:#79e4d3" class="active" aria-current="page"><span class="tile-icon" aria-hidden="true">⌂</span><span class="tile-title">Übersicht</span><span class="tile-desc">Dein Startpunkt</span></button><button type="button" data-page="collection" style="--tile:#91caff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">▤</span><span class="tile-title">Sammlung</span><span class="tile-desc">Karten & Scanner</span></button><button type="button" data-page="market" style="--tile:#ffd180" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">★</span><span class="tile-title">Premium-Binder</span><span class="tile-desc">Deine Top-Karten</span></button><button type="button" data-page="decks" style="--tile:#b8a5ff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">▣</span><span class="tile-title">Deck-Builder</span><span class="tile-desc">Decks erstellen</span></button><button type="button" data-page="simulator" style="--tile:#79e4d3" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">◉</span><span class="tile-title">Simulation</span><span class="tile-desc">Starthände testen</span></button><button type="button" data-page="smart" style="--tile:#ff9fb8" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">♡</span><span class="tile-title">Wünsche & Markt</span><span class="tile-desc">Preise & Radar</span></button><button type="button" data-page="tournament" style="--tile:#ffd180" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">♜</span><span class="tile-title">Turnier & Training</span><span class="tile-desc">Matches & Training</span></button><button type="button" data-page="advanced" style="--tile:#b8a5ff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">⚗</span><span class="tile-title">Decklabor</span><span class="tile-desc">Decks optimieren</span></button><button type="button" data-page="backup" style="--tile:#91caff" class="" aria-current="false"><span class="tile-icon" aria-hidden="true">⚙</span><span class="tile-title">Daten & Backup</span><span class="tile-desc">Sichern & importieren</span></button></nav>
 <main id="content"></main>
-<div class="footer">TCG Master Professional RC4 · Lokale Testversion · Deine Daten bleiben zunächst auf diesem Gerät.</div>
+<div class="footer">TCG Master Professional RC5 · Lokale Testversion · Deine Daten bleiben zunächst auf diesem Gerät.</div>
 </div>
 <div class="modal" id="modal"><div class="modal-box"><div class="modal-head"><h3 id="modalTitle"></h3><button id="modalClose">✕</button></div><div id="modalBody"></div></div></div>
 <input type="file" id="importFile" accept="application/json" hidden>
@@ -143,55 +143,60 @@ function comb(n,k){if(k<0||n<k)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<
 const SCAN_YGO='https://db.ygoprodeck.com/api/v7/';
 const SCAN_PK='https://api.tcgdex.net/v2/';
 const scanCache=new Map();
-let scanSession=null,scanWorker=null,scanScript=null,scanOCRBusy=false;
+let scanSession=null,scanWorker=null,scanScript=null,scanInit=null,scanOCRBusy=false;
 const scnorm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const scnum=s=>String(s||'').toUpperCase().replace(/^0+(?=\d)/,'');
 const scset=s=>String(s||'').toUpperCase().replace(/\s/g,'').replace(/-(?:EN|DE|FR|IT|PT|SP|ES|JP|KR)(?=\d)/,'-');
 function scanParse(text,title=''){
- const all=String(text||'').replace(/[–—]/g,'-');
- const codes=[...new Set((all.toUpperCase().match(/\b[A-Z][A-Z0-9]{1,6}\s*-\s*[A-Z]{0,2}\d{2,4}\b/g)||[]).map(x=>x.replace(/\s/g,'')))];
- const fractions=[...all.matchAll(/\b([A-Z]{0,3}\d{1,4})\s*\/\s*(\d{1,4})\b/gi)];
- const lines=(title+'\n'+all.split('\n').slice(0,7).join('\n')).split('\n').map(s=>s.trim().replace(/\s+(?:HP|KP)\s*\d+.*$/i,'').replace(/^(?:BASIS|BASIC|PHASE\s*\d|STAGE\s*\d)\s*/i,'')).filter(s=>/[A-Za-zÄÖÜäöü]{2}/.test(s)&&s.length>=3&&s.length<=75&&!/^(?:KP|HP|ATK|DEF|TRA[I£]NER|ENERGIE|ENERGY)\s*\d*$/i.test(s));
- const names=[...new Set(lines)].slice(0,4);
+ const all=String(text||'').replace(/[–—−]/g,'-');
+ const codes=[...new Set((all.toUpperCase().match(/\b[A-Z][A-Z0-9]{1,7}\s*[-‐]\s*[A-Z]{0,2}\s*[0-9OIL]{3,4}\b/g)||[]).map(x=>x.replace(/\s/g,'').replace(/‐/g,'-').replace(/([A-Z]{0,2})([0-9OIL]{3,4})$/,(_,a,b)=>a+b.replace(/O/g,'0').replace(/[IL]/g,'1'))))];
+ const fractions=[...all.matchAll(/\b([A-Z]{0,3}[0-9OIL]{1,4})\s*[/|]\s*([0-9OIL]{1,4})\b/gi)].map(m=>[m[0],m[1].toUpperCase().replace(/O(?=\d)|(?<=\d)O/g,'0'),m[2].toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1')]);
+ const clean=x=>x.trim().replace(/^[|:;~_•\s]+|[|:;~_•\s]+$/g,'').replace(/^\s*(?:BASIS|BASIC|PHASE\s*\d|STAGE\s*\d)\b\s*/i,'').replace(/\s*(?:\d{2,3}\s*(?:HP|KP)|(?:HP|KP)\s*\d{2,3})\b.*$/i,'').trim();
+ const first=String(title||'').split('\n').concat(all.split('\n').slice(0,7)).map(clean);
+ const names=[...new Set(first.filter(x=>/[A-Za-zÄÖÜäöü]{2}/.test(x)&&x.length>=3&&x.length<=70&&!/^(?:KP|HP|ATK|DEF|TRAINER|TRAINERKARTE|ENERGIE|ENERGY|BASIS|BASIC|PHASE\s*\d|STAGE\s*\d|ZAUBERKARTE|FALLENKARTE|SPELL CARD|TRAP CARD|1\.\s*Auflage)$/i.test(x)&&!codes.some(c=>scnorm(c)===scnorm(x))&&!/^\d/.test(x)))].slice(0,4);
  const pk=/\b(?:Pokémon|Pokemon|KP|HP|Schwäche|Weakness|Rückzug|Retreat)\b/i.test(all)||fractions.length>0;
  const yg=codes.length>0||/\b(?:ATK|DEF|Zauberkarte|Fallenkarte|SPELL CARD|TRAP CARD)\b/i.test(all);
  let language=codes.find(x=>/-(DE|EN|FR|IT|PT|SP|ES)\d/.test(x))?.match(/-(DE|EN|FR|IT|PT|SP|ES)\d/)?.[1];
  if(!language)language=/\b(?:du|dein|deine|diese|diesen|karte|gegner|schwäche|rückzug|angriff|fähigkeit)\b/i.test(all)?'DE':(/\b(?:your|opponent|this card|damage|weakness|retreat|attack)\b/i.test(all)?'EN':'');
- return {codes,names,number:fractions[0]?.[1]||'',total:fractions[0]?.[2]||'',game:yg&&!pk?'Yu-Gi-Oh!':pk&&!yg?'Pokémon':codes.length?'Yu-Gi-Oh!':'',lang:language==='DE'?'de':language==='EN'?'en':'',language:({DE:'Deutsch',EN:'Englisch',FR:'Französisch',IT:'Italienisch',PT:'Portugiesisch',SP:'Spanisch',ES:'Spanisch'})[language]||'',edition:/\b(?:1\.\s*Auflage|1st\s*Edition|Erste\s*Auflage)\b/i.test(all)?'1. Auflage':'',text:all};
+ return {codes,names,number:fractions[0]?.[1]||'',total:fractions[0]?.[2]||'',game:codes.length?'Yu-Gi-Oh!':pk&&!yg?'Pokémon':yg&&!pk?'Yu-Gi-Oh!':'',lang:language==='DE'?'de':language==='EN'?'en':'',language:({DE:'Deutsch',EN:'Englisch',FR:'Französisch',IT:'Italienisch',PT:'Portugiesisch',SP:'Spanisch',ES:'Spanisch'})[language]||'',edition:/\b(?:1\.\s*Auflage|1st\s*Edition|Erste\s*Auflage)\b/i.test(all)?'1. Auflage':'',text:all};
 }
+function scanNameScore(a,b){a=scnorm(a);b=scnorm(b);if(!a||!b)return 0;if(a===b)return 1;if(Math.min(a.length,b.length)<3)return 0;let row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let next=[i];for(let j=1;j<=b.length;j++)next[j]=Math.min(next[j-1]+1,row[j]+1,row[j-1]+(a[i-1]===b[j-1]?0:1));row=next}return 1-row[b.length]/Math.max(a.length,b.length)}
+function scanTokens(names){return [...new Set(names.flatMap(n=>[n,...n.split(/\s+/).filter(w=>scnorm(w).length>=4).sort((a,b)=>b.length-a.length).slice(0,1)]))].slice(0,5)}
 async function scanFetch(url){
  if(scanCache.has(url))return scanCache.get(url);
- const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),12000);
- try{const res=await fetch(url,{signal:ctrl.signal});if(res.status===404||res.status===400)return null;if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();scanCache.set(url,data);return data}finally{clearTimeout(t)}
+ const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),8000);
+ const pending=(async()=>{try{const res=await fetch(url,{signal:ctrl.signal});if(res.status===404||res.status===400)return null;if(!res.ok)throw Error('HTTP '+res.status);return await res.json()}catch(e){scanCache.delete(url);throw e}finally{clearTimeout(t)}})();
+ scanCache.set(url,pending);return pending
 }
 function scanLangOrder(p){return p.lang==='en'?['en','de']:['de','en']}
 async function scanYgo(p){
  const cards=new Map(),sets=new Map(),errors=[];
  const request=async(url)=>{try{return await scanFetch(url)}catch(e){errors.push(e.message);return null}};
  const add=(rows,lang)=>{for(const c of rows?.data||[]){const key=c.id;if(!cards.has(key)||lang===p.lang)cards.set(key,{...c,lang})}};
- // Exact printed set code first; regional variants can share a catalog code.
- for(const code of p.codes.slice(0,2)){
-  const canonical=scset(code),tries=[...new Set([code,canonical.replace(/-(?=\d)/,'-EN'),canonical])];
-  for(const q of tries){
-   const raw=await request(SCAN_YGO+'cardsetsinfo.php?setcode='+encodeURIComponent(q));
-   const list=Array.isArray(raw)?raw:raw?.id?[raw]:[];
-   for(const set of list){if(scset(set.set_code)!==canonical)continue;sets.set(String(set.id)+'/'+set.set_rarity,set);for(const lang of scanLangOrder(p)){await new Promise(r=>setTimeout(r,80));const info=await request(SCAN_YGO+'cardinfo.php?id='+encodeURIComponent(set.id)+(lang==='de'?'&language=de':''));add(info,lang);if(info?.data?.length)break}}
-   if(list.length)break;
-  }
+ // Query each exact code variant, sharing cached requests and avoiding repeated requests for the same card id.
+ const codeQueries=[...new Set(p.codes.slice(0,2).flatMap(code=>[code,scset(code).replace(/-(?=\d)/,'-EN'),scset(code)]))];
+ const setLists=await Promise.all(codeQueries.map(q=>request(SCAN_YGO+'cardsetsinfo.php?setcode='+encodeURIComponent(q))));
+ for(const raw of setLists){for(const set of (Array.isArray(raw)?raw:raw?.id?[raw]:[])){if(!p.codes.some(c=>scset(c)===scset(set.set_code)))continue;sets.set(String(set.id)+'/'+set.set_rarity,set)}}
+ const ids=[...new Set([...sets.values()].map(x=>x.id).filter(Boolean))];
+ await Promise.all(ids.slice(0,4).map(async id=>{for(const lang of scanLangOrder(p)){const info=await request(SCAN_YGO+'cardinfo.php?id='+encodeURIComponent(id)+(lang==='de'?'&language=de':''));add(info,lang);if(info?.data?.length)break}}));
+ if(!cards.size){
+  const search=async terms=>{await Promise.all(terms.flatMap(name=>scanLangOrder(p).map(async lang=>{const info=await request(SCAN_YGO+'cardinfo.php?fname='+encodeURIComponent(name)+(lang==='de'?'&language=de':''));add(info,lang)})))};
+  await search(p.names.slice(0,2));
+  if(![...cards.values()].some(c=>p.names.some(n=>scanNameScore(n,c.name)>=.8)))await search(scanTokens(p.names).filter(n=>!p.names.slice(0,2).includes(n)).slice(0,2));
  }
- if(!cards.size){for(const name of p.names.slice(0,2)){for(const lang of scanLangOrder(p)){const info=await request(SCAN_YGO+'cardinfo.php?fname='+encodeURIComponent(name)+(lang==='de'?'&language=de':''));add(info,lang);if(info?.data?.some(c=>scnorm(c.name)===scnorm(name)))break}if([...cards.values()].some(c=>scnorm(c.name)===scnorm(name)))break}}
+
  let out=[];
  for(const c of cards.values()){
-  const namescore=p.names.some(n=>scnorm(n)===scnorm(c.name))?2:0;
+  const similarity=Math.max(0,...p.names.map(n=>scanNameScore(n,c.name)));const namescore=similarity>=.95?5:similarity>=.75?3:similarity>=.5?1:0;
   let prints=[...(c.card_sets||[]),...[...sets.values()].filter(s=>String(s.id)===String(c.id))];
   const exact=prints.filter(s=>p.codes.some(code=>scset(code)===scset(s.set_code)));
   if(exact.length)prints=exact;
   else if(p.codes.length&&prints.length)prints=prints.slice(0,12);
   if(!prints.length)prints=[{}];
   const seen=new Set();
-  for(const s of prints){const key=s.set_code+'/'+s.set_rarity;if(seen.has(key))continue;seen.add(key);const code=p.codes.find(code=>scset(code)===scset(s.set_code));out.push({game:'Yu-Gi-Oh!',name:c.name,number:code||s.set_code||'',set:s.set_name||'',rarity:s.set_rarity||'',text:c.desc||'',type:c.type||'',details:[c.race,c.attribute,c.level!=null?'Stufe/Rang '+c.level:'',c.atk!=null?'ATK '+c.atk:'',c.def!=null?'DEF '+c.def:''].filter(Boolean).join(' · '),catalogId:String(c.id),language:p.language||(c.lang==='de'?'Deutsch':'Englisch'),textLanguage:c.lang==='de'?'Deutsch':'Englisch',score:(code?10:0)+namescore,exact:!!code,source:'YGOPRODeck',edition:p.edition,release:'',variants:[],image:''})}
+  for(const s of prints){const key=s.set_code+'/'+s.set_rarity;if(seen.has(key))continue;seen.add(key);const code=p.codes.find(code=>scset(code)===scset(s.set_code));out.push({game:'Yu-Gi-Oh!',name:c.name,number:code||s.set_code||'',set:s.set_name||'',rarity:s.set_rarity||'',text:c.desc||'',type:c.type||'',details:[c.race,c.attribute,c.level!=null?'Stufe/Rang '+c.level:'',c.atk!=null?'ATK '+c.atk:'',c.def!=null?'DEF '+c.def:''].filter(Boolean).join(' · '),catalogId:String(c.id),language:p.language||(c.lang==='de'?'Deutsch':'Englisch'),textLanguage:c.lang==='de'?'Deutsch':'Englisch',score:(code?10:0)+namescore,exact:!!code,source:'YGOPRODeck',edition:p.edition,release:'',variants:[],image:c.card_images?.[0]?.image_url_small||'',})}
  }
- out.sort((a,b)=>b.score-a.score);if(out.some(c=>c.exact))out=out.filter(c=>c.exact);
+ out.sort((a,b)=>b.score-a.score);if(out.some(c=>c.exact))out=out.filter(c=>c.exact);else if(out.some(c=>c.score>=3))out=out.filter(c=>c.score>=3);out=out.slice(0,40);
  if(out.length&&out.some(c=>c.set)){const setRows=await request(SCAN_YGO+'cardsets.php');if(Array.isArray(setRows)){for(const c of out){const row=setRows.find(x=>scnorm(x.set_name)===scnorm(c.set));c.release=row?.tcg_date||''}}}
  if(!out.length&&errors.length)throw Error('Yu-Gi-Oh!-Datenbank nicht erreichbar');
  return out.slice(0,40);
@@ -199,31 +204,23 @@ async function scanYgo(p){
 function scanPokemonText(c){return [c.effect,c.description,...(c.abilities||[]).map(a=>[a.name,a.effect].filter(Boolean).join(': ')),...(c.attacks||[]).map(a=>[a.name,a.damage!=null?String(a.damage):'',a.effect].filter(Boolean).join(' · '))].filter(Boolean).join('\n\n')}
 async function scanPokemon(p){
  let res=[],errors=[];
- for(const lang of scanLangOrder(p)){
-  for(const name of p.names.slice(0,3)){
-   const url=SCAN_PK+lang+'/cards?name='+encodeURIComponent(name)+(p.number?'&localId='+encodeURIComponent('eq:'+p.number):'');
-   try{
-    let rows=await scanFetch(url);
-    if(p.number&&(!Array.isArray(rows)||!rows.length))rows=await scanFetch(SCAN_PK+lang+'/cards?name='+encodeURIComponent(name));
-    if(!Array.isArray(rows))continue;
-    const matches=rows.filter(c=>!p.number||scnum(c.localId)===scnum(p.number));
-    for(const c of (matches.length?matches:rows.slice(0,8))){if(c.id&&!res.some(x=>x.id===c.id))res.push({...c,lang,score:(p.number&&scnum(c.localId)===scnum(p.number)?6:0)+(scnorm(c.name)===scnorm(name)?3:0)})}
-    if(matches.some(c=>scnorm(c.name)===scnorm(name)))break;
-   }catch(e){errors.push(e.message)}
-  }
-  if(res.some(c=>c.score>=9))break;
- }
+ const request=async(url)=>{try{return await scanFetch(url)}catch(e){errors.push(e.message);return null}};
+ const add=(rows,lang)=>{if(!Array.isArray(rows))return;for(const c of rows){const similarity=Math.max(0,...p.names.map(n=>scanNameScore(n,c.name)));const num=!!p.number&&scnum(c.localId)===scnum(p.number);const score=(num?7:0)+(similarity>=.95?5:similarity>=.75?3:similarity>=.5?1:0);if(!score||!c.id)continue;const prior=res.find(x=>x.id===c.id);if(!prior)res.push({...c,lang,score});else if(score>prior.score||(score===prior.score&&lang===p.lang))Object.assign(prior,c,{lang,score})}};
+ const query=async(name,lang,withNum)=>{const prefix=name?'name='+encodeURIComponent(name):'';const nums=withNum&&p.number?[...new Set([String(p.number),scnum(p.number)])]:[''];await Promise.all(nums.map(async num=>{const parts=[prefix,num?'localId='+encodeURIComponent('eq:'+num):''].filter(Boolean);if(parts.length)add(await request(SCAN_PK+lang+'/cards?'+parts.join('&')),lang)}))};
+ await Promise.all(p.names.slice(0,2).flatMap(name=>scanLangOrder(p).map(lang=>query(name,lang,!!p.number))));
+ if(!res.some(c=>c.score>=10)){const terms=scanTokens(p.names).filter(n=>!p.names.slice(0,2).includes(n)).slice(0,2);await Promise.all(scanLangOrder(p).flatMap(lang=>[...terms.map(n=>query(n,lang,!!p.number)),...(p.number?[query('',lang,true)]:[]),...(p.number&&p.names[0]?[query(p.names[0],lang,false)]:[])]))}
  res.sort((a,b)=>b.score-a.score);
- if(res.some(c=>c.score>=6))res=res.filter(c=>c.score>=6);
+ if(res.some(c=>c.score>=10))res=res.filter(c=>c.score>=10);
+ else if(res.some(c=>c.score>=7))res=res.filter(c=>c.score>=7);
  if(!res.length&&errors.length)throw Error('Pokémon-Datenbank nicht erreichbar');
  const out=[];
- for(const brief of res.slice(0,12)){
+ await Promise.all(res.slice(0,10).map(async brief=>{
   try{
-   const c=await scanFetch(SCAN_PK+brief.lang+'/cards/'+encodeURIComponent(brief.id));if(!c)continue;
+   const c=await scanFetch(SCAN_PK+brief.lang+'/cards/'+encodeURIComponent(brief.id));if(!c)return;
    const set=c.set?.id?await scanFetch(SCAN_PK+brief.lang+'/sets/'+encodeURIComponent(c.set.id)).catch(()=>null):null;
    const total=String(set?.cardCount?.official??c.set?.cardCount?.official??'');
    const number=c.localId??brief.localId??'';
-   const exact=!!p.number&&scnum(number)===scnum(p.number)&&brief.score>=9;
+   const exact=!!p.number&&scnum(number)===scnum(p.number)&&brief.score>=12;
    const variantLabels={normal:'Normal',holo:'Holo',reverse:'Reverse Holo',firstEdition:'1. Auflage',wPromo:'W-Promo'};
    let variants=Object.keys(c.variants||{}).filter(k=>c.variants[k]===true&&variantLabels[k]).map(k=>variantLabels[k]);
    if(Array.isArray(c.variants_detailed)&&c.variants_detailed.length>1)variants=[...new Set([...variants,...c.variants_detailed.map(v=>v.type||v.variantId).filter(Boolean).map(String)])];
@@ -231,7 +228,7 @@ async function scanPokemon(p){
    const setMatch=setCodes.some(code=>code.length>=2&&new RegExp('(?:^|[^A-Z0-9])'+code+'(?:[^A-Z0-9]|$)','i').test(p.text));
    out.push({game:'Pokémon',name:c.name||brief.name,number:number+(total?'/'+total:''),set:c.set?.name||set?.name||'',rarity:c.rarity||'',text:scanPokemonText(c),type:c.category||'',details:[c.hp!=null?c.hp+' KP':'',(c.types||[]).join(', '),c.stage||'',c.illustrator?'Illustrator: '+c.illustrator:''].filter(Boolean).join(' · '),catalogId:c.id||brief.id,language:p.language||(brief.lang==='de'?'Deutsch':'Englisch'),textLanguage:brief.lang==='de'?'Deutsch':'Englisch',score:brief.score+(p.total&&p.total===total?3:0)+(setMatch?5:0),exact,source:'TCGdex',release:set?.releaseDate||'',variants,image:c.image&&/^https:\/\//.test(c.image)?c.image+'/low.webp':'',edition:p.edition});
   }catch(e){errors.push(e.message)}
- }
+ }));
  if(!out.length&&errors.length)throw Error('Pokémon-Kartendetails nicht erreichbar');
  return out.sort((a,b)=>b.score-a.score);
 }
@@ -241,61 +238,82 @@ function scanStopCamera(s){if(!s)return;clearInterval(s.timer);s.timer=null;if(s
 function scanDispose(){const s=scanSession;if(s){scanSession=null;scanStopCamera(s)}}
 function scanMsg(s,msg){if(scanActive(s))document.getElementById('scStatus').textContent=msg}
 function scanBusy(s,b){s.busy=b;if(scanActive(s)){document.getElementById('scCapture').disabled=b;document.getElementById('scOpen').disabled=b;document.getElementById('scFile').disabled=b;document.getElementById('scSearch').disabled=b}}
-function scanCanvas(video){const canvas=document.createElement('canvas'),box=video.getBoundingClientRect();const scale=Math.max(box.width/video.videoWidth,box.height/video.videoHeight),w=box.width*.89/scale,h=box.height*.89/scale;const cw=Math.min(video.videoWidth,w),ch=Math.min(video.videoHeight,h);canvas.width=Math.min(1000,Math.round(cw));canvas.height=Math.round(ch*canvas.width/cw);canvas.getContext('2d').drawImage(video,(video.videoWidth-cw)/2,(video.videoHeight-ch)/2,cw,ch,0,0,canvas.width,canvas.height);return canvas}
+function scanCanvas(video){const canvas=document.createElement('canvas'),box=video.getBoundingClientRect();const scale=Math.max(box.width/video.videoWidth,box.height/video.videoHeight),w=box.width*.89/scale,h=box.height*.89/scale;const cw=Math.min(video.videoWidth,w),ch=Math.min(video.videoHeight,h);canvas.width=Math.max(1,Math.round(cw));canvas.height=Math.max(1,Math.round(ch));const ctx=canvas.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(video,(video.videoWidth-cw)/2,(video.videoHeight-ch)/2,cw,ch,0,0,canvas.width,canvas.height);return canvas}
+async function scanFocus(track){try{const caps=track.getCapabilities?.()||{};const advanced={};if(caps.focusMode?.includes('continuous'))advanced.focusMode='continuous';if(caps.exposureMode?.includes('continuous'))advanced.exposureMode='continuous';if(caps.whiteBalanceMode?.includes('continuous'))advanced.whiteBalanceMode='continuous';if(Object.keys(advanced).length)await track.applyConstraints({advanced:[advanced]})}catch(e){}}
+function scanResolution(c){return c.width+' × '+c.height+' px'}
+function scanResize(c,maxEdge){const scale=Math.min(1,maxEdge/Math.max(c.width,c.height));const t=document.createElement('canvas');t.width=Math.max(1,Math.round(c.width*scale));t.height=Math.max(1,Math.round(c.height*scale));const ctx=t.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(c,0,0,t.width,t.height);return t}
+function scanContrast(c){const ctx=c.getContext('2d',{willReadFrequently:true}),img=ctx.getImageData(0,0,c.width,c.height),d=img.data,hist=new Uint32Array(256);for(let i=0;i<d.length;i+=4){const x=(d[i]*.299+d[i+1]*.587+d[i+2]*.114)|0;hist[x]++;d[i]=d[i+1]=d[i+2]=x}let low=0,high=255,n=d.length/4,a=0,b=0;while(low<255&&(a+=hist[low])<n*.025)low++;while(high>0&&(b+=hist[high])<n*.025)high--;const range=Math.max(65,high-low);for(let i=0;i<d.length;i+=4){const x=Math.max(0,Math.min(255,(d[i]-low)*255/range));d[i]=d[i+1]=d[i+2]=x}ctx.putImageData(img,0,0);return c}
+function scanOCRStrip(c){const w=Math.min(1600,Math.max(1000,c.width)),parts=[[0,.22],[.48,.72],[.80,1]],gap=30,scale=w/c.width;const t=document.createElement('canvas');t.width=w;t.height=parts.reduce((sum,[a,b])=>sum+Math.round((b-a)*c.height*scale)+gap,0);const ctx=t.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,t.width,t.height);ctx.imageSmoothingQuality='high';let y=0;for(const [a,b] of parts){const h=Math.round((b-a)*c.height*scale);ctx.drawImage(c,0,c.height*a,c.width,c.height*(b-a),0,y,w,h);y+=h+gap}return scanContrast(t)}
+
 async function scanCamera(s){
  if(!scanActive(s)||s.busy)return;scanStopCamera(s);
  if(!navigator.mediaDevices?.getUserMedia){scanMsg(s,'Kamera nicht verfügbar. Verwende „Foto aufnehmen / auswählen“.');return}
  try{
-  const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
+  const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1920},frameRate:{ideal:24,max:30}},audio:false});
+  await scanFocus(stream.getVideoTracks()[0]);
   if(!scanActive(s)){stream.getTracks().forEach(t=>t.stop());return}
-  s.stream=stream;const v=document.getElementById('scVideo');v.hidden=false;document.getElementById('scAim').hidden=false;document.getElementById('scPreview').hidden=true;v.srcObject=stream;await v.play();if(!scanActive(s))return;scanMsg(s,'Karte ins Rechteck halten. Ruhig halten für automatische Aufnahme.');
+  s.stream=stream;const v=document.getElementById('scVideo');v.hidden=false;document.getElementById('scAim').hidden=false;document.getElementById('scPreview').hidden=true;v.srcObject=stream;await v.play();if(!scanActive(s))return;scanMsg(s,'Kamera: '+v.videoWidth+' × '+v.videoHeight+' px. Karte formatfüllend ins Rechteck halten und scharfstellen lassen.');
   let previous=null,stable=0,mini=document.createElement('canvas');mini.width=40;mini.height=56;
   s.timer=setInterval(()=>{if(!scanActive(s)||s.busy||!v.videoWidth||!document.getElementById('scAuto').checked)return;
    const ctx=mini.getContext('2d',{willReadFrequently:true});ctx.drawImage(v,videoCropX(v),videoCropY(v),v.videoWidth-2*videoCropX(v),v.videoHeight-2*videoCropY(v),0,0,40,56);
    const data=ctx.getImageData(0,0,40,56).data,gray=[];let detail=0,diff=0;for(let i=0;i<data.length;i+=4){let a=(data[i]+data[i+1]+data[i+2])/3;gray.push(a);if(gray.length%40!==1)detail+=Math.abs(a-gray[gray.length-2]);if(previous)diff+=Math.abs(a-previous[gray.length-1])}
    stable=previous&&diff/gray.length<4&&detail/gray.length>6?stable+1:0;previous=gray;
-   if(stable>=5){clearInterval(s.timer);s.timer=null;scanAnalyze(s,scanCanvas(v))}
+   if(stable>=6){clearInterval(s.timer);s.timer=null;scanAnalyze(s,scanCanvas(v))}
   },250)
  }catch(e){scanStopCamera(s);scanMsg(s,'Kamera konnte nicht geöffnet werden. Prüfe die Kameraberechtigung oder wähle ein Foto.')}
 }
 function videoCropX(v){const b=v.getBoundingClientRect(),scale=Math.max(b.width/v.videoWidth,b.height/v.videoHeight);return Math.max(0,(v.videoWidth-b.width*.89/scale)/2)}
 function videoCropY(v){const b=v.getBoundingClientRect(),scale=Math.max(b.width/v.videoWidth,b.height/v.videoHeight);return Math.max(0,(v.videoHeight-b.height*.89/scale)/2)}
-async function scanFromFile(file){const u=URL.createObjectURL(file);try{const img=new Image();img.src=u;await img.decode();const c=document.createElement('canvas');c.width=Math.min(1100,img.naturalWidth);c.height=Math.round(img.naturalHeight*c.width/img.naturalWidth);if(c.height>1600){c.width=Math.round(c.width*1600/c.height);c.height=1600}c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c}finally{URL.revokeObjectURL(u)}}
-function scanThumb(c){const t=document.createElement('canvas');t.width=Math.min(c.width,210);t.height=Math.round(c.height*t.width/c.width);t.getContext('2d').drawImage(c,0,0,t.width,t.height);return t.toDataURL('image/jpeg',.65)}
+async function scanFromFile(file){const u=URL.createObjectURL(file);try{const img=new Image();img.src=u;await img.decode();const scale=Math.min(1,2600/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);const ctx=c.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,c.width,c.height);return c}finally{URL.revokeObjectURL(u)}}
+function scanThumb(c){return scanResize(c,400).toDataURL('image/jpeg',.78)}
+
 async function scanGetWorker(){
- if(scanWorker)return scanWorker;
- if(!scanScript){scanScript=new Promise((ok,no)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';script.onload=ok;script.onerror=()=>no(Error('OCR-Bibliothek nicht erreichbar'));document.head.appendChild(script)}).catch(e=>{scanScript=null;throw e})}
- await scanScript;
- scanWorker=await Tesseract.createWorker(['deu','eng'],1,{logger:m=>{if(scanSession&&m.status==='recognizing text')scanMsg(scanSession,'Texterkennung '+Math.round((m.progress||0)*100)+' % …')}});
- return scanWorker
+ if(scanWorker)return scanWorker;if(scanInit)return scanInit;
+ scanInit=(async()=>{
+  if(!scanScript){scanScript=new Promise((ok,no)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';script.onload=ok;script.onerror=()=>no(Error('OCR-Bibliothek nicht erreichbar'));document.head.appendChild(script)}).catch(e=>{scanScript=null;throw e})}
+  await scanScript;
+  scanWorker=await Tesseract.createWorker(['deu','eng'],1,{logger:m=>{if(scanSession&&scanOCRBusy&&m.status==='recognizing text')scanMsg(scanSession,'Texterkennung '+Math.round((m.progress||0)*100)+' % …')}});
+  await scanWorker.setParameters({tessedit_pageseg_mode:'11',preserve_interword_spaces:'1'});
+  return scanWorker
+ })().catch(e=>{scanWorker=null;throw e}).finally(()=>{scanInit=null});return scanInit
 }
+function scanApplyParsed(s,p){s.parsed=p;document.getElementById('scText').value=p.text;document.getElementById('scName').value=p.names[0]||'';document.getElementById('scNumber').value=p.codes[0]||(p.number?(p.number+(p.total?'/'+p.total:'')):'');const lang=document.getElementById('scLang').value;if(lang!=='Auto'){p.lang=lang==='Deutsch'?'de':'en';p.language=lang}}
 async function scanAnalyze(s,canvas){
  if(!scanActive(s)||s.busy)return;
- scanStopCamera(s);scanBusy(s,true);s.selected=null;s.candidates=[];s.canvas=canvas;s.photo=scanThumb(canvas);document.getElementById('scPreview').src=s.photo;document.getElementById('scPreview').hidden=false;document.getElementById('scMatches').innerHTML='';document.getElementById('scResult').innerHTML='';
+ scanStopCamera(s);scanBusy(s,true);s.selected=null;s.candidates=[];s.canvas=canvas;s.photo=scanThumb(canvas);document.getElementById('scPreview').src=scanResize(canvas,1100).toDataURL('image/jpeg',.9);document.getElementById('scPreview').hidden=false;document.getElementById('scMatches').innerHTML='';document.getElementById('scResult').innerHTML='';document.getElementById('scResolution').textContent='Aufnahme: '+scanResolution(canvas)+(canvas.width<750?' · näher herangehen oder HD-Foto verwenden':'');
  if(scanOCRBusy){scanMsg(s,'Eine frühere Texterkennung läuft noch. Bitte kurz warten und erneut analysieren.');scanBusy(s,false);return}
  scanOCRBusy=true;
  try{
   scanMsg(s,'Texterkennung wird vorbereitet … Beim ersten Mal werden Sprachdaten geladen.');
   const w=await scanGetWorker();if(!scanActive(s))return;
-  const full=await w.recognize(canvas);if(!scanActive(s))return;
-  const rect={left:0,top:0,width:canvas.width,height:Math.round(canvas.height*.24)};
-  const title=await w.recognize(canvas,{rectangle:rect});if(!scanActive(s))return;
-  const bottom=await w.recognize(canvas,{rectangle:{left:0,top:Math.round(canvas.height*.56),width:canvas.width,height:canvas.height-Math.round(canvas.height*.56)}});if(!scanActive(s))return;
-  const p=scanParse(full.data.text+'\n'+bottom.data.text,title.data.text);s.parsed=p;document.getElementById('scText').value=p.text;document.getElementById('scName').value=p.names[0]||'';document.getElementById('scNumber').value=p.codes[0]|| (p.number?(p.number+(p.total?'/'+p.total:'')):'');
-  if(p.game)document.getElementById('scGame').value=p.game;else document.getElementById('scGame').value='Auto';
-  await scanLookup(s,p)
+  const primary=await w.recognize(scanOCRStrip(canvas));if(!scanActive(s))return;
+  let p=scanParse(primary.data.text);const selectedGame=document.getElementById('scGame').value;
+  scanApplyParsed(s,p);
+  if(p.names.length||p.codes.length||p.number)await scanLookup(s,p,true);
+  if(!scanActive(s))return;
+  if(!s.candidates.some(c=>c.exact||c.score>=10)){
+   scanMsg(s,'Detailsuche: Das gesamte Foto wird geprüft …');
+   const full=await w.recognize(scanContrast(scanResize(canvas,2000)));if(!scanActive(s))return;
+   const f=scanParse(full.data.text,primary.data.text.split('\n').slice(0,3).join('\n'));
+   f.codes=[...new Set([...p.codes,...f.codes])];f.number=f.number||p.number;f.total=f.total||p.total;f.game=f.game||p.game;f.lang=f.lang||p.lang;f.text=full.data.text+'\n'+primary.data.text;
+   if(selectedGame==='Auto')document.getElementById('scGame').value='Auto';
+   const old=s.candidates.slice();scanApplyParsed(s,f);
+   if(f.names.length||f.codes.length||f.number)await scanLookup(s,f,true);
+   if(!s.candidates.length&&old.length){s.candidates=old;scanShowMatches(s);scanMsg(s,'Mögliche Ausgaben gefunden. Bitte die passende Karte auswählen.')}
+   if(!s.candidates.length)scanMsg(s,'Keine sichere Erkennung. Die Aufnahme muss scharf und formatfüllend sein. Name oder Kartennummer können korrigiert werden.');
+  }
  }catch(e){scanMsg(s,'Texterkennung fehlgeschlagen: '+e.message+'. Du kannst Name oder Nummer eingeben und suchen.')}
  finally{scanOCRBusy=false;scanBusy(s,false)}
 }
-async function scanLookup(s,p){
+async function scanLookup(s,p,keepBusy=false){
  if(!scanActive(s))return;
  scanBusy(s,true);scanMsg(s,'Kartendatenbank wird durchsucht …');document.getElementById('scResult').innerHTML='';document.getElementById('scMatches').innerHTML='';
  try{
   const game=document.getElementById('scGame').value;
   const results=[],errors=[];
-  for(const g of game==='Auto'?(p.game?[p.game]:['Pokémon','Yu-Gi-Oh!']):[game]){
-   try{results.push(...await (g==='Pokémon'?scanPokemon(p):scanYgo(p)))}catch(e){errors.push(e.message)}
-  }
+  const search=async g=>{try{results.push(...await (g==='Pokémon'?scanPokemon(p):scanYgo(p)))}catch(e){errors.push(e.message)}};
+  await Promise.all((game==='Auto'?(p.game?[p.game]:['Pokémon','Yu-Gi-Oh!']):[game]).map(search));
+  if(game==='Auto'&&p.game&&!results.length&&p.names.length&&!p.codes.length&&!p.number)await search(p.game==='Pokémon'?'Yu-Gi-Oh!':'Pokémon');
   if(!scanActive(s))return;
   s.candidates=results.sort((a,b)=>b.score-a.score);
   scanShowMatches(s);
@@ -304,7 +322,7 @@ async function scanLookup(s,p){
   const rivals=s.candidates.filter(x=>x.score>=top.score-2);
   if(rivals.length===1&&top.exact){scanChoose(s,0);scanMsg(s,'Passender Datensatz gefunden. Bitte Ausgabe und Rarität vor dem Speichern kontrollieren.')}
   else scanMsg(s,s.candidates.length+' mögliche Ausgaben gefunden. Bitte die richtige Karte auswählen.');
- }finally{scanBusy(s,false)}
+ }finally{if(!keepBusy)scanBusy(s,false)}
 }
 function scanShowMatches(s){
  document.getElementById('scMatches').innerHTML=s.candidates.length?'<h3>Passende Ausgaben</h3>'+s.candidates.map((c,i)=>'<button type="button" class="sc-match" data-i="'+i+'"><strong>'+esc(c.name)+'</strong><span>'+esc([c.number,c.set,c.rarity].filter(Boolean).join(' · ')||'Ausgabe unbekannt')+'</span></button>').join(''):'';
@@ -325,17 +343,18 @@ function scanSave(s,f){
  if(!Number.isSafeInteger(obj.qty)||obj.qty<1||obj.qty>9999)return;
  p.cards.push(obj);
  try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){p.cards.pop();scanMsg(s,'Speicher voll oder gesperrt. Foto abwählen oder Backup exportieren. Karte wurde nicht gespeichert.');return}
- s.count+=obj.qty;render();s.selected=null;s.candidates=[];document.getElementById('scMatches').innerHTML='';document.getElementById('scResult').innerHTML='<p class="good">✓ '+esc(obj.name)+' gespeichert. Insgesamt '+s.count+' Karte(n) in dieser Sitzung.</p>';document.getElementById('scName').value='';document.getElementById('scNumber').value='';document.getElementById('scText').value='';document.getElementById('scPreview').hidden=true;s.photo='';s.parsed=null;s.canvas=null;document.getElementById('scGame').value='Auto';
+ s.count+=obj.qty;render();s.selected=null;s.candidates=[];document.getElementById('scMatches').innerHTML='';document.getElementById('scResult').innerHTML='<p class="good">✓ '+esc(obj.name)+' gespeichert. Insgesamt '+s.count+' Karte(n) in dieser Sitzung.</p>';document.getElementById('scName').value='';document.getElementById('scNumber').value='';document.getElementById('scText').value='';document.getElementById('scPreview').hidden=true;s.photo='';s.parsed=null;s.canvas=null;document.getElementById('scResolution').textContent='';document.getElementById('scGame').value='Auto';
  scanMsg(s,'Nächste Karte: Kamera erneut öffnen oder Foto auswählen.');
 }
 function scannerModal(){
- scanDispose();openModal('Smart Scanner 2.0',`<div id="smartScanner"><p class="muted">Halte eine Karte gerade ins Rechteck. Der Scanner fotografiert nach kurzem Stillhalten und sucht automatisch nach der passenden Ausgabe.</p><div class="toolbar"><button class="primary" id="scOpen">Kamera öffnen</button><button id="scCapture" type="button">Foto jetzt</button></div><label class="sc-check"><input id="scAuto" type="checkbox" checked> Automatisch bei ruhigem Bild fotografieren</label><div class="sc-camera"><video id="scVideo" autoplay playsinline muted hidden></video><div id="scAim" hidden></div><img id="scPreview" alt="Dein Kartenfoto" hidden></div><div class="field"><label>Alternativ: Foto aufnehmen / auswählen</label><input id="scFile" type="file" accept="image/*" capture="environment"></div><div id="scStatus" class="notice" role="status">Bereit zum Scannen.</div><div class="form-grid"><div class="field"><label>Spiel</label><select id="scGame"><option>Auto</option><option>Pokémon</option><option>Yu-Gi-Oh!</option></select></div><div class="field"><label>Sprache für Suche</label><select id="scLang"><option>Auto</option><option>Deutsch</option><option>Englisch</option></select></div><div class="field wide"><label>Kartenname (kann korrigiert werden)</label><input id="scName" placeholder="Wird automatisch ermittelt"></div><div class="field wide"><label>Set-/Kartennummer (kann korrigiert werden)</label><input id="scNumber" placeholder="Wird automatisch ermittelt"></div></div><div class="toolbar"><button id="scSearch">Erneut suchen</button><button id="scManual">Ohne Datenbanktreffer erfassen</button></div><details><summary>Erkannter Fototext</summary><textarea id="scText" rows="5"></textarea></details><div id="scMatches"></div><div id="scResult"></div><p class="muted">OCR + Datenbankabgleich, keine optische Folien-/Raritätsprüfung. Neu veröffentlichte Karten können fehlen. Preise werden nicht aus einem Foto ermittelt.</p></div>`);
+ scanDispose();openModal('Smart Scanner 3.0',`<div id="smartScanner"><p class="muted">Halte die Karte formatfüllend und ohne Spiegelungen ins Rechteck. Warte, bis der kleine Text scharf ist. Alternativ ein scharfes Foto mit der Handykamera aufnehmen.</p><div class="toolbar"><button class="primary" id="scOpen">Kamera öffnen</button><button id="scCapture" type="button">Foto jetzt</button></div><label class="sc-check"><input id="scAuto" type="checkbox" checked> Automatisch bei ruhigem Bild fotografieren</label><div class="sc-camera"><video id="scVideo" autoplay playsinline muted hidden></video><div id="scAim" hidden></div><img id="scPreview" alt="Dein Kartenfoto" hidden></div><div class="field"><label>Alternativ: Foto aufnehmen / auswählen</label><input id="scFile" type="file" accept="image/*" capture="environment"></div><div id="scResolution" class="muted" aria-live="polite"></div><div id="scStatus" class="notice" role="status">Bereit zum Scannen.</div><div class="form-grid"><div class="field"><label>Spiel</label><select id="scGame"><option>Auto</option><option>Pokémon</option><option>Yu-Gi-Oh!</option></select></div><div class="field"><label>Sprache für Suche</label><select id="scLang"><option>Auto</option><option>Deutsch</option><option>Englisch</option></select></div><div class="field wide"><label>Kartenname (kann korrigiert werden)</label><input id="scName" placeholder="Wird automatisch ermittelt"></div><div class="field wide"><label>Set-/Kartennummer (kann korrigiert werden)</label><input id="scNumber" placeholder="Wird automatisch ermittelt"></div></div><div class="toolbar"><button id="scSearch">Erneut suchen</button><button id="scManual">Ohne Datenbanktreffer erfassen</button></div><details><summary>Erkannter Fototext</summary><textarea id="scText" rows="5"></textarea></details><div id="scMatches"></div><div id="scResult"></div><p class="muted">OCR + Datenbankabgleich, keine optische Folien-/Raritätsprüfung. Neu veröffentlichte Karten können fehlen. Preise werden nicht aus einem Foto ermittelt.</p></div>`);
  const s={profileId:profile().id,stream:null,timer:null,busy:false,count:0,parsed:null,photo:'',candidates:[]};scanSession=s;
+ scanGetWorker().catch(()=>{});
  document.getElementById('scOpen').onclick=()=>scanCamera(s);
  document.getElementById('scCapture').onclick=()=>{const v=document.getElementById('scVideo');if(s.stream&&v.videoWidth)scanAnalyze(s,scanCanvas(v));else if(s.canvas)scanAnalyze(s,s.canvas);else scanMsg(s,'Öffne zuerst die Kamera oder wähle ein Foto.')};
  document.getElementById('scFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const canvas=await scanFromFile(file);if(scanActive(s))scanAnalyze(s,canvas)}catch(err){scanMsg(s,'Das Bild konnte nicht gelesen werden. Bitte erneut fotografieren.')}e.target.value=''};
  document.getElementById('scManual').onclick=()=>{if(s.busy)return;const game=document.getElementById('scGame').value,name=document.getElementById('scName').value.trim(),number=document.getElementById('scNumber').value.trim();if(game==='Auto'||!name){scanMsg(s,'Bitte Spiel und Kartenname bestätigen.');return}s.candidates=[{game,name,number,set:'',rarity:'',text:document.getElementById('scText').value,language:s.parsed?.language||'Unbekannt',source:'OCR / manuell – nicht abgeglichen',variants:[],edition:s.parsed?.edition||''}];scanChoose(s,0);scanMsg(s,'Kein Datenbanktreffer. Nur bestätigte Angaben speichern; Set und Rarität bleiben bei fehlenden Angaben unbekannt.')};
- document.getElementById('scSearch').onclick=()=>{const name=document.getElementById('scName').value.trim(),num=document.getElementById('scNumber').value.trim(),lang=document.getElementById('scLang').value;const p=scanParse(num+'\n'+document.getElementById('scText').value,name);if(name)p.names=[name];if(num){const manual=scanParse(num);p.codes=manual.codes;p.number=manual.number||(/^[A-Z]{0,3}\d+$/i.test(num)?num:'');p.total=manual.total}if(lang!=='Auto'){p.lang=lang==='Deutsch'?'de':'en';p.language=lang}if(!p.names.length&&!p.codes.length){scanMsg(s,'Bitte Kartenname oder Yu-Gi-Oh!-Setnummer eingeben.');return}s.parsed=p;scanLookup(s,p)};
+ document.getElementById('scSearch').onclick=()=>{const name=document.getElementById('scName').value.trim(),num=document.getElementById('scNumber').value.trim(),lang=document.getElementById('scLang').value;const p=scanParse(num+'\n'+document.getElementById('scText').value,name);if(name)p.names=[name];if(num){const manual=scanParse(num);p.codes=manual.codes;p.number=manual.number||(/^[A-Z]{0,3}\d+$/i.test(num)?num:'');p.total=manual.total}if(lang!=='Auto'){p.lang=lang==='Deutsch'?'de':'en';p.language=lang}if(!p.names.length&&!p.codes.length&&!p.number){scanMsg(s,'Bitte Kartenname oder Kartennummer eingeben.');return}s.parsed=p;scanLookup(s,p)};
 }
 function scanCardDetails(id){const c=profile().cards.find(x=>x.id===id);if(!c)return;openModal(c.name,'<div class="sc-info">'+(c.photo||c.image?'<img alt="Karte" src="'+esc(c.photo||c.image)+'">':'')+'<div><p>'+esc([c.set,c.number,c.rarity,c.variant,c.edition].filter(Boolean).join(' · '))+'</p><p>'+esc(c.cardType||'')+' '+esc(c.cardDetails||'')+'</p><p>'+esc(c.releaseDate?'Set-Veröffentlichung: '+c.releaseDate:'')+'</p><small>'+esc(c.cardSource||'Manueller Eintrag')+'</small></div></div><h3>Kartentext / Effekte</h3><p class="sc-text">'+esc(c.cardText||'Noch kein Kartentext gespeichert.')+'</p><button onclick="editCard(\''+esc(c.id)+'\')">Bearbeiten</button>')}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&scanSession)scanStopCamera(scanSession)});
