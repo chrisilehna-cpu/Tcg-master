@@ -1,11 +1,11 @@
-/* TCG Master RC19 — visual scanner integration.
+/* TCG Master RC20 — visual scanner integration.
  * Visual identities and printing suggestions are kept separate; no speculative saving.
  */
-let tcgVisionWorker=null,tcgVisionWarm=null,tcgVisionSeq=0;
+let tcgVisionWorker=null,tcgVisionWarm=null,tcgVisionSeq=0,tcgVisionWarmFailure="";
 const tcgVisionPending=new Map();
 function tcgVisionInit(){
  if(tcgVisionWorker)return tcgVisionWorker;
- const w=new Worker(new URL('vision-worker.js?v=19',location.href));
+ const w=new Worker(new URL('vision-worker.js?v=20',location.href));
  const fail=err=>{for(const {reject,timer} of tcgVisionPending.values()){clearTimeout(timer);reject(err)}tcgVisionPending.clear();w.terminate();if(tcgVisionWorker===w){tcgVisionWorker=null;tcgVisionWarm=null}};
  w.onerror=e=>fail(Error(e.message||'Bilderkennung nicht verfügbar'));
  w.onmessage=e=>{const d=e.data;if(d.type==='progress'){const el=document.getElementById('scVisionStatus');if(el)el.textContent=d.message;if(scanSession?.busy&&scanActive(scanSession))scanMsg(scanSession,d.message);return}
@@ -19,7 +19,7 @@ async function tcgVisionAsk(kind,canvas=null,codes=null){
 }
 function tcgVisionPrepare(){
  if(tcgVisionWarm){tcgVisionWarm.then(ok=>{const el=document.getElementById('scVisionStatus');if(ok&&el)el.textContent='Bilderkennung bereit · 45.351 Referenzausgaben'});return tcgVisionWarm;}
- tcgVisionWarm=tcgVisionAsk('warm').catch(e=>{tcgVisionWarm=null;const el=document.getElementById('scVisionStatus');if(el)el.textContent='Bilderkennung derzeit nicht verfügbar – Texterkennung bleibt aktiv.';return false});
+ tcgVisionWarmFailure='';tcgVisionWarm=tcgVisionAsk('warm').catch(e=>{tcgVisionWarm=null;tcgVisionWarmFailure=String(e.message||e);const el=document.getElementById('scVisionStatus');if(el)el.textContent='Bilderkennung nicht verfügbar: '+tcgVisionWarmFailure+' – Texterkennung bleibt aktiv.';return false});
  return tcgVisionWarm
 }
 function tcgVisionIdentity(db,hits){
@@ -40,6 +40,9 @@ function tcgVisionPlan(db,hits,language){
  const known=tcgVisionIdentity(db,hits),top=known[0],rival=known[1];
  // Low or contradictory matches are sent through the ordinary OCR workflow.
  if(!top||top.score<.64||(rival&&top.score-rival.score<.055)||(hits[0]?.score||0)>top.score+.02)return null;
+ return tcgVisionPlanForCard(db,top,language,rival)
+}
+function tcgVisionPlanForCard(db,top,language,rival=null){
  const card=db.cards[top.i],groups=new Map();
  for(const lang of language==='Auto'?['Deutsch','Englisch']:[language])for(const print of card[3]){
   const localized=ygoCatalogLocalizedCode(print[0],lang),key=localized.toUpperCase();
@@ -53,8 +56,8 @@ function tcgVisionChooseNumber(plan,rank){
  const sorted=plan.groups.map(g=>({...g,numberScore:byNumber.get(g.number)||0})).sort((a,b)=>b.numberScore-a.numberScore||b.score-a.score);
  const first=sorted[0],other=sorted[1];
  const numberConfirmed=!!first&&first.numberScore>=.52&&(!other||first.numberScore-other.numberScore>=.045);
- const selected=numberConfirmed?first:plan.groups[0];
- return {selected,numberConfirmed,sorted:numberConfirmed?sorted:plan.groups.map(g=>({...g,numberScore:byNumber.get(g.number)||0}))}
+ const selected=first?.numberScore>=.50?first:plan.groups[0];
+ return {selected,numberConfirmed,sorted:first?.numberScore>=.50?sorted:plan.groups.map(g=>({...g,numberScore:byNumber.get(g.number)||0}))}
 }
 function tcgVisionRows(db,s,plan,number,language,numberConfirmed){
  const p={...scanParse(''),lang:language==='Deutsch'?'de':language==='Englisch'?'en':'',language,numberOnly:true,names:[],codes:[]};
@@ -76,26 +79,60 @@ function tcgVisionDisplay(s,choiceIndex=0){
  for(let i=0;i<v.groups.length;i++){const a=v.groups[i],option=document.createElement('option');option.value=String(i);option.textContent=a.number+' · '+(v.db.meta.sets[a.prints[0][1]]?.[0]||'');select.append(option)}
  select.value=String(choiceIndex);select.onchange=()=>{if(!s.busy)tcgVisionDisplay(s,+select.value)};numberPicker.append(label,select);
  const firstToolbar=result.querySelector('.toolbar');result.insertBefore(numberPicker,firstToolbar);
+ if(!verified){
+  if(v.numberPreview){const img=document.createElement('img');img.src=v.numberPreview;img.alt='Vergrößerter Aufdruck – bitte Setnummer vergleichen';img.style.cssText='max-width:100%;width:100%;border-radius:8px;margin:.4rem 0';result.insertBefore(img,numberPicker)}
+  const confirm=document.createElement('button');confirm.type='button';confirm.className='primary';confirm.id='scConfirmEdition';confirm.textContent='Setnummer bestätigen: '+g.number;confirm.onclick=()=>{if(s.busy||!scanActive(s))return;for(const c of s.candidates)c.userEditionConfirmed=true;note.textContent='✓ Kartenmotiv erkannt · Setnummer von dir bestätigt.';confirm.disabled=true;const add=document.getElementById('scQuickAdd');if(add)add.disabled=false;scanMsg(s,'Ausgabe bestätigt · '+g.number+' · Rarität prüfen und hinzufügen.');};result.insertBefore(confirm,firstToolbar);
+  const add=document.getElementById('scQuickAdd');if(add)add.disabled=true;
+ }
  const diagnostics=document.getElementById('scDiagnostics');diagnostics.textContent='Bildvergleich · '+v.plan.card[languageIndex(g.language||v.language)]+' · '+v.plan.groups.length+' bekannte Setnummern';
  scanMsg(s,'Yu-Gi-Oh! · '+s.candidates[0].name+' · '+g.number+(verified?' · Nummer erkannt':' · Ausgabe bitte bestätigen'));
  document.getElementById('scMatches').textContent='';
 }
 function languageIndex(l){return l==='Englisch'?2:1}
+function tcgVisionNumberRegion(c,e,dy=-.055,widthFactor=.42){
+ const t=document.createElement('canvas'),x=e?Math.max(.01,e.r-widthFactor*e.aw):.43,y=e?Math.max(.01,e.y+dy):.57,w=e?Math.min(.99,e.r+.04)-x:.56,h=e?Math.min(.12,1-y):.24;t.width=Math.max(1,Math.round(c.width*w));t.height=Math.max(1,Math.round(c.height*h));t.getContext('2d').drawImage(c,c.width*x,c.height*y,c.width*w,c.height*h,0,0,t.width,t.height);return t
+}
+async function tcgVisionReadNumber(canvas,plan){
+ const temp=scanTrimCard(canvas),edge=scanYgoArtEdge(temp),codes=plan.groups.map(g=>g.number),
+ regions=[scanYgoNumberCanvas(temp,edge),tcgVisionNumberRegion(temp,edge,-.055,.42),tcgVisionNumberRegion(temp,edge,-.065,.42)];
+ let best=[],decision=null;const support=new Set(),votes=new Map();
+ for(const preview of regions){
+  let rank=[];try{rank=await tcgVisionAsk('numbers',preview,codes)}catch(e){continue}
+  const choice=tcgVisionChooseNumber(plan,rank),lead=rank[0],rival=rank[1],gap=(lead?.score||0)-(rival?.score||0);
+  if(choice.numberConfirmed)return {rank,choice,preview};
+  if(lead&&lead.score>=.55&&gap>=.035){votes.set(lead.code,(votes.get(lead.code)||0)+1);support.add(lead.code);
+   if(votes.get(lead.code)>=2&&support.size===1){choice.numberConfirmed=true;return {rank,choice,preview}}
+  }
+  if((lead?.score||0)>(best[0]?.score||0)){best=rank;decision={rank,choice,preview}}
+ }
+ return decision||{rank:[],choice:tcgVisionChooseNumber(plan,[]),preview:regions[1]}
+}
 async function tcgVisionAnalyze(s,canvas){
  if(!scanActive(s))return false;
  scanMsg(s,'Kartenmotiv wird erkannt …');
- const warm=await tcgVisionPrepare();if(!warm||!scanActive(s))return false;
- const [db,hits]=await Promise.all([ygoCatalogLoad(),tcgVisionAsk('recognize',scanResize(canvas,1200))]);if(!db||!scanActive(s))return false;
+ const warm=await tcgVisionPrepare();if(!warm||!scanActive(s)){s.visionReason=tcgVisionWarmFailure||'Bildindex nicht verfügbar';return false;}
+ const [db,hits]=await Promise.all([ygoCatalogLoad(),tcgVisionAsk('recognize',scanResize(canvas,1200))]);if(!db||!scanActive(s)){s.visionReason='Lokaler Kartenkatalog nicht verfügbar';return false;}
  const chosen=document.getElementById('scLang').value,language=chosen==='Englisch'?'Englisch':chosen==='Auto'?'Auto':'Deutsch',plan=tcgVisionPlan(db,hits,language);
- if(!plan)return false;
- const temp=scanTrimCard(canvas),edge=scanYgoArtEdge(temp),preview=scanYgoNumberCanvas(temp,edge);
+ if(!plan){const known=tcgVisionIdentity(db,hits);s.visionReason=known[0]?'Bildvergleich nicht eindeutig: '+(db.cards[known[0].i][1]||db.cards[known[0].i][2])+' (Bildwert '+known[0].score.toFixed(2)+')':'Kein passendes Kartenmotiv gefunden';s.visionCandidates={db,known:known.filter(x=>x.score>=.48).slice(0,3),language};return false;}
+ return tcgVisionPresent(s,canvas,db,plan,language)
+}
+async function tcgVisionPresent(s,canvas,db,plan,language){
  scanMsg(s,'Karte erkannt: '+(language!=='Englisch'?plan.card[1]||plan.card[2]:plan.card[2])+' · Setnummer wird optisch abgeglichen …');
- let rank=[];try{rank=await tcgVisionAsk('numbers',preview,plan.groups.map(g=>g.number))}catch(e){/* The model still recognized the identity. */}
- if(!scanActive(s))return false;
- const selection=tcgVisionChooseNumber(plan,rank);
+ const numberRead=await tcgVisionReadNumber(canvas,plan);if(!scanActive(s))return false;
+ const selection=numberRead.choice;
  if(!selection.selected)return false;
  const groups=selection.sorted,initialIndex=Math.max(0,groups.findIndex(g=>g.number===selection.selected.number));
- s.visionChoice={db,plan,groups,language,initialNumber:selection.selected.number,numberConfirmed:selection.numberConfirmed};
+ s.visionChoice={db,plan,groups,language,initialNumber:selection.selected.number,numberConfirmed:selection.numberConfirmed,numberPreview:numberRead.preview?.toDataURL('image/jpeg',.9)};
  const detectedLanguage=selection.selected.language||language;s.parsed={...scanParse(''),codes:selection.numberConfirmed?[selection.selected.number]:[],names:[plan.card[languageIndex(detectedLanguage)]||plan.card[2]],visual:true,language:detectedLanguage,lang:detectedLanguage==='Deutsch'?'de':'en'};
  tcgVisionDisplay(s,initialIndex);return true
+}
+
+function tcgVisionOffer(s){
+ const fallback=s.visionCandidates,container=document.getElementById('scResult');if(!scanActive(s)||s.selected||!fallback?.known.length||!container)return;
+ const section=document.createElement('section');section.className='sc-result';const h=document.createElement('h3');h.textContent='Mögliche Kartenmotive';section.append(h);
+ const note=document.createElement('p');note.textContent='Bildvergleich nicht eindeutig. Wähle nur das Motiv, das auf deinem Foto zu sehen ist.';section.append(note);
+ for(const entry of fallback.known){const card=fallback.db.cards[entry.i],button=document.createElement('button');button.type='button';button.className='sc-match';button.style.cssText='display:flex;align-items:center;text-align:left;gap:12px;width:100%;margin:6px 0';const img=document.createElement('img');img.src='https://images.ygoprodeck.com/images/cards_small/'+encodeURIComponent(String(card[0]))+'.jpg';img.alt='';img.style.width='54px';const title=document.createElement('span');title.textContent=card[fallback.language==='Englisch'?2:1]||card[2];button.append(img,title);section.append(button);
+  button.onclick=async()=>{if(s.busy||!scanActive(s))return;scanBusy(s,true);try{const plan=tcgVisionPlanForCard(fallback.db,entry,fallback.language);await tcgVisionPresent(s,s.canvas,fallback.db,plan,fallback.language)}catch(e){scanMsg(s,'Bildvorschlag konnte nicht geladen werden: '+e.message)}finally{scanBusy(s,false)}};
+ }
+ container.prepend(section)
 }
